@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bakar Hills · Rénovation, sécurité et maison connectée</title>
+<meta name="claude:search" content="Site vitrine d'une page pour Bakar Hills, entreprise de rénovation : peinture, toiture, châssis et portes, plomberie, électricité, ventilation, caméras et maison connectée. Le visiteur regarde une maison se dessiner et se rénover en animation, essaie des interrupteurs de maison connectée, parcourt les services et prépare une demande de devis. Style éditorial clair, titres en serif, accent vert sapin.">
+<meta name="description" content="Bakar Hills rénove votre maison : peinture, toiture, châssis et portes de garage, plomberie, électricité, ventilation et VMC. Installation de caméras et de maison connectée.">
+<meta name="theme-color" content="#F6F7F6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F7F6;--surface:#fff;--ink:#15181B;--muted:#555B60;--line:#D9DDDB;--accent:#1E5B4A;--soft:#DDE9E3;--warm:#F2C14E;--night:#12161A;--serif:'Fraunces',Georgia,serif;--sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;--ease:cubic-bezier(.2,.7,.1,1);--pad:clamp(20px,4vw,40px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:92px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:-.02em}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1280px;margin:0 auto;padding-inline:var(--pad)}
+.eyebrow{font:600 13px/1.4 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0}
+.h2{font-size:clamp(34px,3.6vw,50px);line-height:1.08;text-wrap:balance}
+.lead{margin:0;font-size:19px;color:var(--muted);max-width:27em;text-wrap:pretty}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:4px;border:1px solid transparent;font:500 17px/1 var(--sans);cursor:pointer;transition:background .3s,color .3s,box-shadow .3s,transform .3s var(--ease)}
+.btn-p{background:var(--accent);color:#fff}.btn-p:hover{background:#17483B;box-shadow:0 12px 26px -14px rgba(30,91,74,.8);transform:translateY(-2px)}
+.btn-o{border-color:var(--ink)}.btn-o:hover{background:var(--ink);color:#fff}
+.btn svg{transition:transform .35s var(--ease)}.btn:hover svg{transform:translateX(4px)}
+.js [data-reveal]{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:var(--d,0s)}
+.js [data-reveal].in{opacity:1;transform:none}
+@keyframes fd{from{opacity:0}}
+@keyframes fu{from{opacity:0;transform:translateY(22px)}}
+@keyframes pulse{50%{opacity:.25}}
+@keyframes sweep{from{transform:rotate(-10deg)}to{transform:rotate(14deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.progress{position:fixed;inset:0 0 auto 0;height:3px;background:var(--accent);transform:scaleX(0);transform-origin:left;z-index:60}
+.top{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(246,247,246,.84);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:transform .45s var(--ease),border-color .3s}
+.top.scrolled{border-color:var(--line)}.top.hide{transform:translateY(-101%)}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:24px;height:76px}
+.brand{font:500 27px/1 var(--serif);letter-spacing:-.01em}
+.top nav{display:flex;gap:32px;font-size:15px}
+.top nav a{position:relative;padding:12px 0}
+.top nav a::after{content:"";position:absolute;left:0;right:0;bottom:7px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
+.top nav a:hover::after{transform:scaleX(1);transform-origin:left}
+.btn-s{min-height:44px;padding:0 20px;font-size:15px}
+@media (max-width:900px){.top nav{display:none}}
+</style>
+<div class="progress" aria-hidden="true"></div>
+<header class="top">
+<div class="wrap top-in">
+<a class="brand" href="#top">Bakar Hills</a>
+<nav aria-label="Navigation principale">
+<a href="#services">Services</a>
+<a href="#connectee">Maison connectée</a>
+<a href="#realisations">Réalisations</a>
+<a href="#contact">Contact</a>
+</nav>
+<a class="btn btn-o btn-s" href="#contact">Demander un devis</a>
+</div>
+</header>
+
+<main id="top">
+
+<style>
+.hero{padding:clamp(116px,13vw,164px) 0 clamp(56px,7vw,96px)}
+.hero-in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr));gap:48px 56px;align-items:center}
+.hero-txt{display:flex;flex-direction:column;gap:28px;align-items:flex-start;min-width:0}
+.hero h1{font-size:clamp(40px,5.4vw,78px);line-height:1.05}
+.w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.1em;margin-bottom:-.1em}
+.w>span{display:inline-block;position:relative}
+.k>span::after{content:"";position:absolute;left:0;right:.26em;bottom:.03em;height:.075em;background:var(--accent);transform-origin:left}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px}
+.lnk{font-weight:500;padding:12px 0;border-bottom:1px solid var(--ink);transition:color .3s,border-color .3s}.lnk:hover{color:var(--accent);border-color:var(--accent)}
+.hero-art{min-width:0;position:relative}
+.art{display:block;width:100%;height:auto;overflow:visible}
+.art .s{fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.art .px{transition:transform .5s ease-out;transform:translate(calc(var(--mx,0)*var(--k,6)*1px),calc(var(--my,0)*var(--k,6)*1px))}
+.art .roller{opacity:0}
+.art .knob{transform:translateX(28px)}
+.art .track{fill:var(--accent)}
+.art .flow{stroke-dasharray:3 7}
+.stages{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:14px 0 0;padding:0}
+.stages li{font:500 14px/1 var(--sans);padding:9px 14px;border-radius:99px;border:1px solid var(--accent);background:var(--accent);color:#fff}
+.anim .w>span{animation:rise 1s var(--ease) both;animation-delay:calc(var(--i)*90ms + .1s)}
+.anim .k>span::after{animation:line .8s var(--ease) both;animation-delay:var(--t)}
+.anim .fu{animation:fu .9s var(--ease) both;animation-delay:var(--t,0s)}
+.anim .d{stroke-dasharray:1;animation:draw 1.3s var(--ease) both;animation-delay:var(--t,.2s)}
+.anim .fd{animation:fd .7s ease both;animation-delay:var(--t,0s)}
+.anim .pop{transform-box:fill-box;transform-origin:center;animation:pop .7s var(--ease) both;animation-delay:var(--t,0s)}
+.anim .paint{transform-box:fill-box;transform-origin:left;animation:grow 1.2s cubic-bezier(.6,0,.3,1) 1.7s both}
+.anim .roller{animation:roll 1.2s cubic-bezier(.6,0,.3,1) 1.7s both}
+.anim .cone{transform-origin:441px 225px;animation:fd .6s ease 3.5s both,sweep 4.5s ease-in-out 3.5s infinite alternate}
+.anim .wf{animation:fd .5s ease var(--t) both,pulse 2.4s ease-in-out calc(var(--t) + .6s) infinite}
+.anim .flow{animation:fd .5s ease 4.4s both,flow 1.1s linear infinite}
+.anim .phone{animation:fu .7s var(--ease) 4.4s both}
+.anim .knob{animation:knob .45s var(--ease) 5s both}
+.anim .track{animation:track .45s ease 5s both}
+.anim .stages li{animation:chip .5s ease both;animation-delay:var(--t)}
+@keyframes rise{from{transform:translateY(115%)}}
+@keyframes line{from{transform:scaleX(0)}}
+@keyframes draw{from{stroke-dashoffset:1}}
+@keyframes pop{from{opacity:0;transform:scale(.4)}}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes roll{0%{transform:translateX(0);opacity:0}8%,92%{opacity:1}100%{transform:translateX(260px);opacity:0}}
+@keyframes flow{to{stroke-dashoffset:-20}}
+@keyframes knob{from{transform:translateX(0)}}
+@keyframes track{from{fill:#C3CAC6}}
+@keyframes chip{from{background:transparent;color:var(--muted);border-color:var(--line)}}
+</style>
+<section class="hero anim">
+<div class="wrap hero-in">
+<div class="hero-txt">
+<p class="eyebrow fu" style="--t:.05s">Rénovation · Sécurité · Maison connectée</p>
+<h1><span class="w"><span style="--i:0">Votre</span></span> <span class="w"><span style="--i:1">maison</span></span> <span class="w k"><span style="--i:2;--t:1.9s">rénovée,</span></span> <span class="w k"><span style="--i:3;--t:3.3s">sécurisée,</span></span> <span class="w k"><span style="--i:4;--t:4.5s">connectée.</span></span></h1>
+<p class="lead fu" style="--t:.6s">Bakar Hills s'occupe de la peinture, de la toiture, des châssis, de la plomberie, de l'électricité et de la ventilation, puis installe caméras et maison connectée.</p>
+<div class="cta fu" style="--t:.75s">
+<a class="btn btn-p" href="#contact">Demander un devis <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></a>
+<a class="lnk" href="#services">Voir les services</a>
+</div>
+</div>
+<div class="hero-art">
+<svg class="art" viewBox="0 0 560 430" role="img" aria-label="Animation : une maison se dessine, est repeinte, reçoit une caméra puis se connecte à un téléphone">
+<g class="px" style="--k:4"><circle class="pop" cx="270" cy="236" r="176" fill="#E7ECE9"/></g>
+<g class="px" style="--k:9">
+<rect class="paint" x="140" y="210" width="260" height="170" fill="#CFE3DA"/>
+<path class="s d" pathLength="1" style="--t:.15s" d="M36 380H524"/>
+<rect class="s d" pathLength="1" style="--t:.3s" x="140" y="210" width="260" height="170"/>
+<g class="fd" style="--t:1s" fill="#FBFCFB"><rect x="165" y="245" width="56" height="56"/><rect x="319" y="245" width="56" height="56"/><rect x="248" y="290" width="44" height="90"/></g>
+<rect class="fd" style="--t:4.9s" x="165" y="245" width="56" height="56" fill="#F2C14E"/>
+<rect class="fd" style="--t:5.1s" x="319" y="245" width="56" height="56" fill="#F2C14E"/>
+<path class="s d" pathLength="1" style="--t:.7s" d="M165 245h56v56h-56zM193 245v56M165 273h56"/>
+<path class="s d" pathLength="1" style="--t:.8s" d="M319 245h56v56h-56zM347 245v56M319 273h56"/>
+<path class="s d" pathLength="1" style="--t:.9s" d="M248 380v-90h44v90"/>
+<circle class="fd" style="--t:1.2s" cx="283" cy="338" r="2.6" fill="#15181B"/>
+<path class="fd" style="--t:2.7s" d="M118 214 270 100l152 114z" fill="#1E5B4A"/>
+<path class="s d" pathLength="1" style="--t:3s;stroke:#fff;stroke-opacity:.4;stroke-width:1.5" d="M158 184h224M196 156h148M233 128h74"/>
+<path class="s d" pathLength="1" style="--t:.5s" d="M118 214 270 100l152 114"/>
+<path class="s d" pathLength="1" style="--t:1s" d="M330 145V112h28v54"/>
+<circle class="fd" style="--t:2.7s" cx="270" cy="165" r="16" fill="#FBFCFB"/>
+<circle class="fd" style="--t:5.3s" cx="270" cy="165" r="16" fill="#F2C14E"/>
+<circle class="s d" pathLength="1" style="--t:1.1s" cx="270" cy="165" r="16"/>
+<path class="cone" d="M441 225 532 378H452z" fill="#1E5B4A" fill-opacity=".16"/>
+<g class="pop" style="--t:3.2s"><path class="s" d="M400 226h6"/><rect class="s" style="fill:#fff" x="406" y="218" width="28" height="14" rx="3"/><rect class="s" style="fill:#fff" x="434" y="221" width="7" height="8"/></g>
+<g class="s" style="stroke:#1E5B4A;stroke-width:2.6">
+<path class="wf" style="--t:4.3s" d="M260.1 74.1A14 14 0 0 1 279.9 74.1"/>
+<path class="wf" style="--t:4.45s" d="M251.6 65.6A26 26 0 0 1 288.4 65.6"/>
+<path class="wf" style="--t:4.6s" d="M243.1 57.1A38 38 0 0 1 296.9 57.1"/>
+</g>
+<circle class="fd" style="--t:4.3s" cx="270" cy="85" r="3.6" fill="#1E5B4A"/>
+<g class="roller"><rect x="133" y="204" width="14" height="182" rx="7" fill="#15181B"/><path class="s" d="M140 386v22"/></g>
+</g>
+<g class="px" style="--k:16">
+<path class="s flow" style="stroke:#1E5B4A" d="M452 150C404 120 352 78 306 66"/>
+<g class="phone">
+<rect x="452" y="112" width="84" height="132" rx="14" fill="#fff" stroke="#15181B" stroke-width="2"/>
+<path class="s" d="M484 126h20"/>
+<rect x="466" y="146" width="56" height="8" rx="4" fill="#D9DDDB"/>
+<rect x="466" y="162" width="36" height="8" rx="4" fill="#E7ECE9"/>
+<rect class="track" x="466" y="190" width="56" height="28" rx="14"/>
+<circle class="knob" cx="480" cy="204" r="10" fill="#fff"/>
+</g>
+</g>
+</svg>
+<ol class="stages" aria-hidden="true">
+<li style="--t:1.9s">Rénovée</li>
+<li style="--t:3.3s">Sécurisée</li>
+<li style="--t:4.5s">Connectée</li>
+</ol>
+</div>
+</div>
+</section>
+
+<style>
+.ticker{overflow:hidden;background:var(--surface);border-block:1px solid var(--line);padding:22px 0}
+.ticker-track{display:flex;align-items:center;width:max-content;animation:tick 40s linear infinite}
+.ticker-track span{font:italic 400 clamp(34px,5.4vw,72px)/1.15 var(--serif);padding:0 .45em;white-space:nowrap}
+.ticker-track span:nth-child(4n+3){color:transparent;-webkit-text-stroke:1px var(--ink)}
+.ticker-track i{flex:none;width:12px;height:12px;border-radius:50%;background:var(--accent)}
+@keyframes tick{to{transform:translateX(-50%)}}
+</style>
+<div class="ticker" aria-hidden="true">
+<div class="ticker-track">
+<span>Peinture</span><i></i><span>Toiture</span><i></i><span>Plomberie</span><i></i><span>Châssis</span><i></i><span>Électricité</span><i></i><span>Caméras</span><i></i><span>Ventilation</span><i></i><span>Maison connectée</span><i></i>
+<span>Peinture</span><i></i><span>Toiture</span><i></i><span>Plomberie</span><i></i><span>Châssis</span><i></i><span>Électricité</span><i></i><span>Caméras</span><i></i><span>Ventilation</span><i></i><span>Maison connectée</span><i></i>
+</div>
+</div>
+
+<style>
+.svc{background:var(--surface);border-bottom:1px solid var(--line)}
+.svc-in{padding-block:clamp(64px,8vw,104px);display:flex;flex-direction:column;gap:48px}
+.fam{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:48px 64px}
+.fam .eyebrow{margin-bottom:16px}
+.row{position:relative;isolation:isolate;display:grid;grid-template-columns:40px minmax(0,1fr) minmax(0,1.5fr) 22px;gap:6px 20px;align-items:center;padding:22px 12px 22px 10px}
+.row::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--soft);transform:scaleX(0);transform-origin:left;transition:transform .55s var(--ease)}
+.row:hover::before,.row:focus-visible::before{transform:scaleX(1)}
+.row::after{content:"";position:absolute;inset:0 0 auto 0;height:1px;background:var(--line);transform-origin:left}
+.row:first-of-type::after{background:var(--ink)}
+.js .row[data-reveal]::after{transform:scaleX(0);transition:transform 1.1s var(--ease);transition-delay:var(--d,0s)}
+.js .row[data-reveal].in::after{transform:scaleX(1)}
+.row h3{font-size:clamp(24px,2.2vw,30px);line-height:1.15}
+.row p{margin:0;color:var(--muted);font-size:16px;text-wrap:pretty}
+.row .go{opacity:.35;transition:transform .4s var(--ease),opacity .3s}
+.row:hover .go{opacity:1;transform:translateX(6px)}
+.ico{width:40px;height:40px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.ico g,.ico path{transform-box:fill-box;transform-origin:center}
+.row:hover .i-roll{animation:iroll .8s var(--ease)}
+.row:hover .i-roof{animation:iroof .7s var(--ease)}
+.row:hover .i-drop{animation:idrop .7s var(--ease)}
+.row:hover .i-bolt{animation:ibolt .5s steps(2) 2}
+.row:hover .i-cam{animation:icam 1s var(--ease)}
+.row:hover .i-wifi path{animation:pulse .9s ease-in-out}
+.row:hover .i-fan{animation:ifan 1s var(--ease)}
+@keyframes ifan{to{transform:rotate(360deg)}}
+.row:hover .i-sash{animation:isash .8s var(--ease)}
+@keyframes isash{40%{transform:scale(.8)}}
+@keyframes iroll{50%{transform:translateX(6px)}}
+@keyframes iroof{40%{transform:translateY(-5px)}}
+@keyframes idrop{40%{transform:translateY(5px) scale(.92)}}
+@keyframes ibolt{50%{fill:var(--warm)}}
+@keyframes icam{30%{transform:rotate(-12deg)}70%{transform:rotate(8deg)}}
+@media (max-width:640px){.row{grid-template-columns:40px minmax(0,1fr) 22px}.row p{grid-column:2;grid-row:2}.row .go{grid-column:3;grid-row:1}}
+</style>
+<section class="svc" id="services">
+<div class="wrap svc-in">
+<h2 class="h2" data-reveal>Ce que nous faisons</h2>
+<div class="fam">
+<div>
+<p class="eyebrow" data-reveal>01 · Rénovation</p>
+<a class="row" href="#contact" data-service="Peinture" data-reveal style="--d:.05s">
+<svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><g class="i-roll"><rect x="5" y="6" width="23" height="9" rx="2"/><path d="M28 10.5h6V19H20v5"/><rect x="17" y="24" width="6" height="11" rx="1.5"/></g></svg>
+<h3>Peinture</h3>
+<p>Intérieur et extérieur, de la préparation des supports aux finitions.</p>
+<svg class="go" aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h14M12 5l6 6-6 6"/></svg>
+</a>
+<a class="row" href="#contact" data-service="Toiture" data-reveal style="--d:.15s">
+<svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><g class="i-roof"><path d="M4 21 20 7l16 14"/><path d="M11 16.5h18M14.5 12.5h11"/></g><path d="M9 20v13h22V20"/></svg>
+<h3>Toiture</h3>
+<p>Rénovation et réparation de couverture. Hors charpente.</p>
+<svg class="go" aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h14M12 5l6 6-6 6"/></svg>
+</a>
+<a class="row" href="#contact" data-service="Plomberie" data-reveal style="--d:.25s">
+<svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><path class="i-drop" d="M20 5c6.5 8.5 10 13 10 18a10 10 0 0 1-20 0c0-5 3.500-9.500 10-18z"/></svg>
+<h3>Plomberie</h3>
+<p>Sanitaires, alimentation en eau et évacuations.</p>
+<svg class="go" aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h14M12 5l6 6-6 6"/></svg>
+</a>
+<a class="row" href="#contact" data-service="Châssis et portes" data-reveal style="--d:.35s">
+<svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="5" width="28" height="30"/><path class="i-sash" d="M20 5v30M6 20h28"/></svg>
+<h3>Châssis et portes</h3>
+<p>Fenêtres, châssis, portes d'entrée et portes de garage : pose et remplacement.</p>
+<svg class="go" aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h14M12 5l6 6-6 6"/></svg>
+</a>
+</div>
+<div>
+<p class="eyebrow" data-reveal>02 · Techniques et maison connectée</p>
+<a class="row" href="#contact" data-service="Électricité" data-reveal style="--d:.05s">
+<svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><path class="i-bolt" d="M22 4 9 23h9l-2 13 14-20h-9z"/></svg>
+<h3>Électricité</h3>
+<p>Tableau, prises, éclairage : installations neuves ou à reprendre.</p>
+<svg class="go" aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h14M12 5l6 6-6 6"/></svg>
+</a>
+<a class="row" href="#contact" data-service="Caméras" data-reveal style="--d:.15s">
+<svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><g class="i-cam"><rect x="5" y="11" width="22" height="13" rx="2.500"/><path d="M27 15l8-4v13l-8-4"/><circle cx="11" cy="17.500" r="2"/></g><path d="M14 24v7h9"/></svg>
+<h3>Caméras</h3>
+<p>Pose et configuration de systèmes de vidéosurveillance.</p>
+<svg class="go" aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h14M12 5l6 6-6 6"/></svg>
+</a>
+<a class="row" href="#contact" data-service="Maison connectée" data-reveal style="--d:.25s">
+<svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><g class="i-wifi"><path d="M13 16a10 10 0 0 1 14 0"/><path d="M8 11a17 17 0 0 1 24 0"/></g><circle cx="20" cy="22" r="1.600" fill="#15181B"/><path d="M11 36V27l9-6 9 6v9z"/></svg>
+<h3>Maison connectée</h3>
+<p>Éclairage, chauffage et accès pilotés depuis votre téléphone.</p>
+<svg class="go" aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h14M12 5l6 6-6 6"/></svg>
+</a>
+<a class="row" href="#contact" data-service="Ventilation et VMC" data-reveal style="--d:.35s">
+<svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15"/><g class="i-fan"><path d="M20 20c0-6 2-9 5-9s3 5-5 9zM20 20c6 0 9 2 9 5s-5 3-9-5zM20 20c0 6-2 9-5 9s-3-5 5-9zM20 20c-6 0-9-2-9-5s5-3 9 5z"/></g></svg>
+<h3>Ventilation et VMC</h3>
+<p>Ventilation mécanique contrôlée : installation et remplacement.</p>
+<svg class="go" aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11h14M12 5l6 6-6 6"/></svg>
+</a>
+</div>
+</div>
+</div>
+</section>
+
+<style>
+.smart{background:var(--night);color:#E9EDEB;overflow:hidden}
+.smart-in{padding-block:clamp(64px,8vw,112px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:48px 64px;align-items:center}
+.smart .eyebrow{color:#7FD1AE}
+.smart .h2{margin-top:16px}
+.smart .lead{color:#A9B4B0;margin-top:18px}
+.panel{margin-top:32px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:460px}
+.sw{appearance:none;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-height:98px;padding:16px;border-radius:14px;border:1px solid #2B343A;background:#1B2126;color:inherit;font:500 16px/1.2 var(--sans);cursor:pointer;transition:background .35s,border-color .35s,transform .25s var(--ease)}
+.sw:active{transform:scale(.97)}
+.sw-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sw small{font:400 14px/1 var(--sans);color:#93A09B}
+.tg{flex:none;position:relative;width:46px;height:26px;border-radius:99px;background:#39444B;transition:background .35s}
+.tg::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .35s var(--ease)}
+.sw[aria-checked=true]{background:#1F2F29;border-color:#3E7A63}
+.sw[aria-checked=true] .tg{background:#3FA37F}
+.sw[aria-checked=true] .tg::after{transform:translateX(20px)}
+.sw[aria-checked=true] small{color:#7FD1AE}
+.scene{display:block;width:100%;height:auto;overflow:visible}
+.scene .ln{fill:none;stroke:#C9D2CE;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.scene .win{fill:#232B31;stroke:#C9D2CE;stroke-width:1.8;transition:fill .6s,filter .6s}
+.scene.on-lights .win{fill:var(--warm);filter:drop-shadow(0 0 14px rgba(242,193,78,.75))}
+.scene .pool{opacity:0;transition:opacity .8s}.scene.on-lights .pool{opacity:.2}
+.scene .heat{opacity:0;transition:opacity 1s}.scene.on-heat .heat{opacity:.2}
+.scene .wave{opacity:0;transition:opacity .6s}
+.scene.on-heat .wave{opacity:1;animation:wave 2.4s ease-in-out infinite;animation-delay:var(--t,0s)}
+.scene .cone2{opacity:0;transition:opacity .6s;transform-origin:441px 225px}
+.scene.on-cam .cone2{opacity:1;animation:sweep 4.5s ease-in-out infinite alternate}
+.scene .rec{opacity:0}.scene.on-cam .rec{opacity:1;animation:blink 1.2s steps(2,start) infinite}
+.scene .shackle{transform-box:fill-box;transform-origin:100% 100%;transform:rotate(-38deg);transition:transform .45s var(--ease)}
+.scene.on-lock .shackle{transform:none}
+.scene .lock,.scene .doorl{transition:stroke .4s}
+.scene.on-lock .lock,.scene.on-lock .doorl{stroke:#7FD1AE}
+.scene .star{animation:tw 3.2s ease-in-out infinite;animation-delay:var(--t,0s)}
+.scene .hub path{animation:pulse 2.6s ease-in-out infinite;animation-delay:var(--t,0s)}
+@keyframes wave{50%{transform:translateY(-8px)}}
+@keyframes blink{50%{opacity:0}}
+@keyframes tw{50%{opacity:.2}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+</style>
+<section class="smart" id="connectee">
+<div class="wrap smart-in">
+<div>
+<p class="eyebrow" data-reveal>Maison connectée · Démonstration</p>
+<h2 class="h2" data-reveal style="--d:.08s">Essayez, la maison répond.</h2>
+<p class="lead" data-reveal style="--d:.16s">Ces interrupteurs pilotent la maison dessinée à côté. Chez vous, vous ferez la même chose depuis votre téléphone.</p>
+<div class="panel" data-reveal style="--d:.24s">
+<button class="sw" type="button" role="switch" aria-checked="false" data-k="lights"><span class="sw-top"><span>Éclairage</span><span class="tg" aria-hidden="true"></span></span><small>Éteint</small></button>
+<button class="sw" type="button" role="switch" aria-checked="false" data-k="cam"><span class="sw-top"><span>Caméras</span><span class="tg" aria-hidden="true"></span></span><small>En veille</small></button>
+<button class="sw" type="button" role="switch" aria-checked="false" data-k="heat"><span class="sw-top"><span>Chauffage</span><span class="tg" aria-hidden="true"></span></span><small>17°</small></button>
+<button class="sw" type="button" role="switch" aria-checked="false" data-k="lock"><span class="sw-top"><span>Porte</span><span class="tg" aria-hidden="true"></span></span><small>Déverrouillée</small></button>
+</div>
+<p class="sr" id="smart-live" aria-live="polite"></p>
+</div>
+<div data-reveal style="--d:.2s">
+<svg class="scene" viewBox="0 0 560 430" role="img" aria-label="Maison de nuit qui réagit aux interrupteurs : éclairage, caméras, chauffage et porte">
+<g fill="#E9EDEB"><circle class="star" cx="52" cy="64" r="1.6"/><circle class="star" style="--t:.6s" cx="118" cy="30" r="1.3"/><circle class="star" style="--t:1.4s" cx="196" cy="58" r="1.5"/><circle class="star" style="--t:.9s" cx="352" cy="36" r="1.4"/><circle class="star" style="--t:2s" cx="418" cy="118" r="1.3"/><circle class="star" style="--t:1.7s" cx="528" cy="150" r="1.5"/><circle class="star" style="--t:.3s" cx="78" cy="168" r="1.2"/></g>
+<circle cx="486" cy="72" r="24" fill="#E9EDEB"/><circle cx="498" cy="63" r="22" fill="#12161A"/>
+<ellipse class="pool" cx="270" cy="384" rx="220" ry="12" fill="#F2C14E"/>
+<path class="ln" style="stroke:#3A454B" d="M30 380H530"/>
+<path class="cone2" d="M441 225 532 378H452z" fill="#7FD1AE" fill-opacity=".24"/>
+<rect x="140" y="210" width="260" height="170" fill="#1B2126"/>
+<rect class="heat" x="140" y="210" width="260" height="170" fill="#E2703A"/>
+<rect class="ln" x="140" y="210" width="260" height="170"/>
+<path d="M118 214 270 100l152 114z" fill="#232B31"/>
+<path class="ln" d="M118 214 270 100l152 114"/>
+<path class="ln" d="M330 145V112h28v54"/>
+<g class="ln" style="stroke:#E2A27F"><path class="wave" d="M338 102c-4-6 4-10 0-16s4-10 0-16"/><path class="wave" style="--t:.5s" d="M350 102c-4-6 4-10 0-16s4-10 0-16"/></g>
+<circle class="win" cx="270" cy="165" r="16"/>
+<rect class="win" x="165" y="245" width="56" height="56"/>
+<rect class="win" x="319" y="245" width="56" height="56"/>
+<path class="ln" style="stroke:#12161A;stroke-width:2.2" d="M193 245v56M165 273h56M347 245v56M319 273h56"/>
+<rect x="248" y="290" width="44" height="90" fill="#20272C"/>
+<path class="ln doorl" d="M248 380v-90h44v90"/>
+<g class="ln lock"><rect x="261" y="330" width="18" height="14" rx="2.500"/><path class="shackle" d="M265 330v-5a5 5 0 0 1 10 0v5"/></g>
+<path class="ln" d="M400 226h6"/>
+<rect class="ln" style="fill:#1B2126" x="406" y="218" width="28" height="14" rx="3"/>
+<rect class="ln" style="fill:#1B2126" x="434" y="221" width="7" height="8"/>
+<circle class="rec" cx="414" cy="225" r="2.6" fill="#FF5A5F"/>
+<g class="ln hub" style="stroke:#7FD1AE;stroke-width:2.4"><path d="M260.1 74.1A14 14 0 0 1 279.9 74.1"/><path style="--t:.25s" d="M251.6 65.6A26 26 0 0 1 288.4 65.6"/><path style="--t:.5s" d="M243.1 57.1A38 38 0 0 1 296.9 57.1"/></g>
+<circle cx="270" cy="85" r="3.4" fill="#7FD1AE"/>
+<rect x="18" y="238" width="96" height="78" rx="14" fill="#1B2126" stroke="#2B343A"/>
+<text x="66" y="262" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="600" letter-spacing="1.4" fill="#93A09B">INTÉRIEUR</text>
+<text id="temp" x="66" y="299" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="32" fill="#E9EDEB">17°</text>
+</svg>
+</div>
+</div>
+</section>
+
+<style>
+.real-in{padding-block:clamp(64px,8vw,104px);display:flex;flex-direction:column;gap:36px}
+.real-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px}
+.real-head p{margin:10px 0 0;color:var(--muted);font-size:15px}
+.nav-b{display:flex;gap:10px}
+.nav-b button{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1px solid var(--ink);background:none;color:var(--ink);cursor:pointer;transition:background .3s,color .3s}
+.nav-b button:hover{background:var(--ink);color:#fff}
+.scroller{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad);scroll-padding-inline:var(--pad)}
+.scroller::-webkit-scrollbar{display:none}
+.card{flex:0 0 min(78vw,360px);min-width:0;margin:0;scroll-snap-align:start}
+.ph{display:grid;place-items:center;aspect-ratio:4/5;overflow:hidden;background:repeating-linear-gradient(135deg,#E3E6E4 0 14px,#EAEDEB 14px 28px);color:var(--muted);font-size:14px;transition:transform .6s var(--ease)}
+.card:hover .ph{transform:scale(.975)}
+.card figcaption{margin-top:14px}
+.card b{display:block;font:400 22px/1.3 var(--serif)}
+.card span{font-size:15px;color:var(--muted)}
+</style>
+<section id="realisations">
+<div class="wrap real-in">
+<div class="real-head" data-reveal>
+<div>
+<h2 class="h2">Réalisations récentes</h2>
+<p>Emplacements d'exemple : vos photos de chantier viendront ici.</p>
+</div>
+<div class="nav-b">
+<button type="button" data-dir="-1" aria-label="Réalisation précédente"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10H4M9 5l-5 5 5 5"/></svg></button>
+<button type="button" data-dir="1" aria-label="Réalisation suivante"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg></button>
+</div>
+</div>
+<div class="scroller" tabindex="0" aria-label="Réalisations, faites défiler horizontalement">
+<figure class="card" data-reveal><div class="ph">Photo à venir</div><figcaption><b>[Nom du projet]</b><span>[Ville] · [Type de travaux]</span></figcaption></figure>
+<figure class="card" data-reveal style="--d:.08s"><div class="ph">Photo à venir</div><figcaption><b>[Nom du projet]</b><span>[Ville] · [Type de travaux]</span></figcaption></figure>
+<figure class="card" data-reveal style="--d:.16s"><div class="ph">Photo à venir</div><figcaption><b>[Nom du projet]</b><span>[Ville] · [Type de travaux]</span></figcaption></figure>
+<figure class="card" data-reveal style="--d:.24s"><div class="ph">Photo à venir</div><figcaption><b>[Nom du projet]</b><span>[Ville] · [Type de travaux]</span></figcaption></figure>
+<figure class="card" data-reveal style="--d:.32s"><div class="ph">Photo à venir</div><figcaption><b>[Nom du projet]</b><span>[Ville] · [Type de travaux]</span></figcaption></figure>
+</div>
+</div>
+</section>
+
+<style>
+.contact{padding-bottom:clamp(64px,8vw,104px)}
+.box{background:var(--surface);border:1px solid var(--line);padding:clamp(24px,4.5vw,64px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:40px 64px}
+.info .lead{margin-top:16px}
+.info dl{margin:28px 0 0;display:grid;grid-template-columns:auto 1fr;gap:14px 28px;font-size:18px}
+.info dt{font:600 13px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding-top:5px}
+.info dd{margin:0}
+form{display:grid;gap:18px;min-width:0}
+.f{display:grid;gap:8px;font:500 14px/1.4 var(--sans)}
+.f input,.f textarea{width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:4px;background:var(--bg);color:var(--ink);font:400 17px/1.4 var(--sans);transition:border-color .25s,box-shadow .25s}
+.f textarea{min-height:120px;resize:vertical}
+.f input:focus,.f textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(30,91,74,.16)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;border:0;min-width:0}
+.chips legend{padding:0;margin-bottom:8px;font:500 14px/1.4 var(--sans)}
+.chips label{position:relative;display:inline-flex}
+.chips input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.chips span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:99px;font-size:15px;transition:background .25s,color .25s,border-color .25s}
+.chips input:hover+span{border-color:var(--ink)}
+.chips input:checked+span{background:var(--accent);border-color:var(--accent);color:#fff}
+.chips input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.note{margin:0;min-height:1.6em;font-size:15px;color:var(--muted)}
+form .btn{justify-self:start}
+</style>
+<section class="contact" id="contact">
+<div class="wrap">
+<div class="box" data-reveal>
+<div class="info">
+<h2 class="h2">Parlons de vos travaux</h2>
+<p class="lead">Décrivez ce que vous voulez faire, avec quelques photos si possible. On revient vers vous avec un devis.</p>
+<dl>
+<dt>Téléphone</dt><dd>[TÉLÉPHONE]</dd>
+<dt>E-mail</dt><dd>[EMAIL DE CONTACT]</dd>
+<dt>Zone</dt><dd>[ZONE D'INTERVENTION]</dd>
+</dl>
+</div>
+<form id="devis" novalidate>
+<label class="f">Votre nom<input type="text" name="nom" autocomplete="name" required></label>
+<label class="f">Téléphone ou e-mail<input type="text" name="contact" autocomplete="email" required></label>
+<fieldset class="chips">
+<legend>Travaux concernés</legend>
+<label><input type="checkbox" name="travaux" value="Peinture"><span>Peinture</span></label>
+<label><input type="checkbox" name="travaux" value="Toiture"><span>Toiture</span></label>
+<label><input type="checkbox" name="travaux" value="Plomberie"><span>Plomberie</span></label>
+<label><input type="checkbox" name="travaux" value="Châssis et portes"><span>Châssis et portes</span></label>
+<label><input type="checkbox" name="travaux" value="Électricité"><span>Électricité</span></label>
+<label><input type="checkbox" name="travaux" value="Ventilation et VMC"><span>Ventilation et VMC</span></label>
+<label><input type="checkbox" name="travaux" value="Caméras"><span>Caméras</span></label>
+<label><input type="checkbox" name="travaux" value="Maison connectée"><span>Maison connectée</span></label>
+</fieldset>
+<label class="f">Votre projet<textarea name="message" required></textarea></label>
+<button class="btn btn-p" type="submit">Préparer ma demande <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></button>
+<p class="note" id="devis-note" aria-live="polite"></p>
+</form>
+</div>
+</div>
+</section>
+
+</main>
+
+<style>
+.foot{border-top:1px solid var(--line)}
+.foot-in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 32px;padding-block:28px;font-size:14px;color:var(--muted)}
+</style>
+<footer class="foot">
+<div class="wrap foot-in">
+<span>© 2026 Bakar Hills · [N° TVA]</span>
+<span>Rénovation · Sécurité · Maison connectée</span>
+</div>
+</footer>
+
+<script>
+(function () {
+  var d = document, root = d.documentElement;
+  root.classList.add('js');
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var CONTACT_EMAIL = ''; // adresse qui reçoit les demandes de devis
+
+  // Révélations au défilement
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+  d.querySelectorAll('[data-reveal]').forEach(function (el) { io.observe(el); });
+
+  // En-tête qui se cache, barre de progression
+  var top = d.querySelector('.top'), bar = d.querySelector('.progress'), last = 0, queued = false;
+  function onScroll() {
+    var y = window.scrollY, max = root.scrollHeight - window.innerHeight;
+    bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, y / max) : 0) + ')';
+    top.classList.toggle('scrolled', y > 10);
+    top.classList.toggle('hide', y > last && y > 260);
+    last = y; queued = false;
+  }
+  window.addEventListener('scroll', function () {
+    if (!queued) { queued = true; requestAnimationFrame(onScroll); }
+  }, { passive: true });
+  onScroll();
+
+  // Héros : léger effet de profondeur à la souris
+  var hero = d.querySelector('.hero'), art = d.querySelector('.hero-art');
+  if (!calm && matchMedia('(pointer: fine)').matches) {
+    hero.addEventListener('pointermove', function (e) {
+      var r = art.getBoundingClientRect();
+      art.style.setProperty('--mx', ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
+      art.style.setProperty('--my', ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
+    });
+    hero.addEventListener('pointerleave', function () {
+      art.style.setProperty('--mx', 0); art.style.setProperty('--my', 0);
+    });
+  }
+
+  // Un clic sur un service le coche dans le formulaire
+  d.querySelectorAll('.row[data-service]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var box = d.querySelector('.chips input[value="' + a.dataset.service + '"]');
+      if (box) box.checked = true;
+    });
+  });
+
+  // Démonstration maison connectée
+  var scene = d.querySelector('.scene'), temp = d.getElementById('temp'), live = d.getElementById('smart-live');
+  var switches = d.querySelectorAll('.sw'), auto = true, shown = 17, raf = 0;
+  var words = {
+    lights: ['Éteint', 'Allumé'], cam: ['En veille', 'Actives'],
+    heat: ['17°', '21°'], lock: ['Déverrouillée', 'Verrouillée']
+  };
+  function setTemp(target) {
+    cancelAnimationFrame(raf);
+    if (calm) { shown = target; temp.textContent = target + '°'; return; }
+    var from = shown, t0 = performance.now();
+    (function step(now) {
+      var k = Math.min(1, (now - t0) / 900);
+      shown = from + (target - from) * k;
+      temp.textContent = Math.round(shown) + '°';
+      if (k < 1) raf = requestAnimationFrame(step);
+    })(t0);
+  }
+  function setSwitch(btn, on, announce) {
+    var key = btn.dataset.k;
+    btn.setAttribute('aria-checked', on ? 'true' : 'false');
+    btn.querySelector('small').textContent = words[key][on ? 1 : 0];
+    scene.classList.toggle('on-' + key, on);
+    if (key === 'heat') setTemp(on ? 21 : 17);
+    if (announce) live.textContent = btn.querySelector('.sw-top span').textContent + ' : ' + words[key][on ? 1 : 0];
+  }
+  switches.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      auto = false;
+      setSwitch(btn, btn.getAttribute('aria-checked') !== 'true', true);
+    });
+  });
+  new IntersectionObserver(function (entries, obs) {
+    if (!entries[0].isIntersecting) return;
+    obs.disconnect();
+    switches.forEach(function (btn, i) {
+      setTimeout(function () { if (auto) setSwitch(btn, true, false); }, 500 + i * 650);
+    });
+  }, { threshold: 0.45 }).observe(scene);
+
+  // Galerie : boutons et flèches du clavier
+  var scroller = d.querySelector('.scroller');
+  function slide(dir) {
+    var card = scroller.querySelector('.card');
+    scroller.scrollBy({ left: dir * (card.offsetWidth + 20), behavior: calm ? 'auto' : 'smooth' });
+  }
+  d.querySelectorAll('.nav-b button').forEach(function (b) {
+    b.addEventListener('click', function () { slide(Number(b.dataset.dir)); });
+  });
+  scroller.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { e.preventDefault(); slide(1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); slide(-1); }
+  });
+
+  // Formulaire : prépare un e-mail, n'envoie rien tout seul
+  var form = d.getElementById('devis'), note = d.getElementById('devis-note');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var data = new FormData(form);
+    var nom = (data.get('nom') || '').trim(), contact = (data.get('contact') || '').trim(), msg = (data.get('message') || '').trim();
+    if (!nom || !contact || !msg) { note.textContent = 'Il manque votre nom, un moyen de vous joindre ou la description du projet.'; return; }
+    var travaux = data.getAll('travaux').join(', ') || 'Non précisé';
+    var body = 'Nom : ' + nom + '\nContact : ' + contact + '\nTravaux : ' + travaux + '\n\n' + msg;
+    if (CONTACT_EMAIL) {
+      window.location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent('Demande de devis') + '&body=' + encodeURIComponent(body);
+      note.textContent = 'Votre messagerie s’ouvre avec la demande pré-remplie : il reste à l’envoyer.';
+    } else {
+      note.textContent = 'Demande prête. L’envoi sera branché sur l’adresse e-mail de Bakar Hills à la mise en ligne.';
+    }
+  });
+})();
+</script>
+</body>
+</html>
