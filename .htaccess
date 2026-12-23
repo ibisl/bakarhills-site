@@ -1,0 +1,8 @@
+# Ne pas servir les fichiers internes du dépôt
+<FilesMatch "^(CLAUDE\.md|README\.md|\.gitignore|\.htaccess)$">
+  Require all denied
+</FilesMatch>
+RedirectMatch 404 /\.git
+
+# Page d'accueil
+DirectoryIndex index.html
