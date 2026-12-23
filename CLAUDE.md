@@ -10,6 +10,8 @@ en HTML/CSS/JS pur, sans framework ni étape de build.
   portes de garage), plomberie.
 - **Techniques et maison connectée** : électricité, ventilation et VMC, caméras
   (vidéosurveillance), maison connectée (éclairage, chauffage, accès pilotés par téléphone).
+- **Dépannage urgent**, pour locataires et propriétaires, dans ces mêmes métiers. Ne promettre ni délai
+  ni « 24h/24 » tant que l'entreprise ne l'a pas confirmé.
 - **Pas de showroom**, **pas de construction neuve**, **pas de charpente** : ne pas les
   réintroduire.
 
@@ -40,7 +42,7 @@ section a son propre petit `<style>` juste avant son HTML. Le script est en bas 
 Sections, dans l'ordre :
 
 1. **En-tête fixe** (`.top`) : se cache au défilement vers le bas, barre de progression en haut.
-   Sur mobile (≤ 900 px) : bouton burger (`.burger`) qui ouvre le menu plein écran (`.mnav`).
+   Jusqu'à 1020 px : bouton burger (`.burger`) qui ouvre le menu plein écran (`.mnav`).
 2. **Héros** (`.hero`) : titre animé mot par mot et la maison 3D de la démo, en plein jour (`.art`).
    Elle est d'abord abîmée (`.avant`), un balayage la rénove (`.renovee`), puis viennent la caméra,
    le wifi, les lumières et le téléphone, en rythme avec les pastilles « Rénovée / Sécurisée /
@@ -52,7 +54,9 @@ Sections, dans l'ordre :
 4. **Services** (`#services`) : deux familles de 4 lignes (`.row`). Chaque ligne a une icône
    SVG animée au survol et `data-service` : un clic coche le service correspondant dans le
    formulaire de devis.
-5. **Démo maison connectée** (`#connectee`, fond sombre) : maison 3D (`.stage`) pilotée par trois
+5. **Dépannage** (`#depannage`) : 6 pannes (`.dep-c`) avec le geste à faire en attendant. `data-urgent`
+   choisit « Un dépannage urgent » dans le formulaire, `data-service` coche le métier.
+6. **Démo maison connectée** (`#connectee`, fond sombre) : maison 3D (`.stage`) pilotée par trois
    scénarios (`.scn` : « J'arrive », « Je pars », « Bonne nuit ») et 7 interrupteurs (`.sw`,
    `role="switch"`) : éclairage, volets, garage, porte, caméras, chauffage, ventilation. On peut aussi
    toucher la maison (`.hot`, raccourcis à la souris ou au doigt ; les interrupteurs restent l'accès
@@ -68,12 +72,12 @@ Sections, dans l'ordre :
      mouvement, seulement les images fixes. Avec l'économie de données : pas de film automatique.
    - Sur mobile, la maison est collante au-dessus des interrupteurs (`position: sticky` ; le parent
      utilise `overflow: clip`, pas `hidden`, sinon le sticky casse).
-6. **Réalisations** (`#realisations`) : galerie horizontale à scroll-snap, boutons
+7. **Réalisations** (`#realisations`) : galerie horizontale à scroll-snap, boutons
    précédent/suivant et flèches clavier (boutons masqués sur mobile). Les cartes sont des
    **emplacements vides** en attendant les vraies photos.
-7. **Contact** (`#contact`) : coordonnées + formulaire de devis (nom, contact, cases des
-   travaux, message).
-8. **Pied de page**, puis **barre d'actions mobile** (`.dock` : « Appeler » + « Demander un
+8. **Contact** (`#contact`) : coordonnées + formulaire (nom, contact, devis ou dépannage urgent,
+   propriétaire ou locataire, cases des travaux, message).
+9. **Pied de page**, puis **barre d'actions mobile** (`.dock` : « Appeler » + « Demander un
    devis ») visible après le héros et masquée quand le formulaire est à l'écran.
 
 ## Charte

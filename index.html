@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bakar Hills · Rénovation, sécurité et maison connectée</title>
 <meta name="claude:search" content="Site vitrine d'une page pour Bakar Hills, entreprise de rénovation : peinture, toiture, châssis et portes, plomberie, électricité, ventilation, caméras et maison connectée. Le visiteur regarde une maison se dessiner et se rénover en animation, essaie des interrupteurs de maison connectée, parcourt les services et prépare une demande de devis. Style éditorial clair, titres en serif, accent vert sapin.">
-<meta name="description" content="Bakar Hills rénove votre maison : peinture, toiture, châssis et portes de garage, plomberie, électricité, ventilation et VMC. Installation de caméras et de maison connectée.">
+<meta name="description" content="Bakar Hills rénove votre maison : peinture, toiture, châssis et portes de garage, plomberie, électricité, ventilation et VMC. Installation de caméras et de maison connectée. Dépannage urgent pour locataires et propriétaires.">
 <meta name="theme-color" content="#F6F7F6">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -43,12 +43,12 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:-.02em
 .top.scrolled{border-color:var(--line)}.top.hide{transform:translateY(-101%)}
 .menu-open .top{transform:none;background:var(--bg)}
 .top-in{display:flex;align-items:center;justify-content:space-between;gap:24px;height:76px}
-.brand{font:500 27px/1 var(--serif);letter-spacing:-.01em}
-.top nav{display:flex;gap:32px;font-size:15px}
+.brand{white-space:nowrap;font:500 27px/1 var(--serif);letter-spacing:-.01em}
+.top nav{display:flex;gap:clamp(16px,2.3vw,32px);font-size:15px;white-space:nowrap}
 .top nav a{position:relative;padding:12px 0}
 .top nav a::after{content:"";position:absolute;left:0;right:0;bottom:7px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
 .top nav a:hover::after{transform:scaleX(1);transform-origin:left}
-.btn-s{min-height:44px;padding:0 20px;font-size:15px}
+.btn-s{white-space:nowrap;min-height:44px;padding:0 20px;font-size:15px}
 .burger{display:none;width:44px;height:44px;place-items:center;border:1px solid var(--ink);border-radius:4px;background:none;color:var(--ink);cursor:pointer}
 .burger span,.burger span::before,.burger span::after{display:block;width:18px;height:1.6px;background:currentColor;position:relative;transition:transform .35s var(--ease),opacity .2s}
 .burger span::before,.burger span::after{content:"";position:absolute;left:0}
@@ -62,7 +62,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:-.02em
 .menu-open .mnav a{transform:none;opacity:1}
 .mnav .btn{margin-top:24px;justify-content:center;font:500 17px/1 var(--sans);padding:0 22px;border-bottom:0}
 .dock{display:none}
-@media (max-width:900px){
+@media (max-width:1020px){
 .top nav,.top-cta{display:none}
 .burger{display:grid}
 .top-in{height:64px}
@@ -81,6 +81,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:-.02em
 <a class="brand" href="#top">Bakar Hills</a>
 <nav aria-label="Navigation principale">
 <a href="#services">Services</a>
+<a href="#depannage">Dépannage</a>
 <a href="#connectee">Maison connectée</a>
 <a href="#realisations">Réalisations</a>
 <a href="#contact">Contact</a>
@@ -92,10 +93,11 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:-.02em
 
 <nav class="mnav" id="mnav" aria-label="Menu mobile">
 <a href="#services" style="--i:0">Services</a>
-<a href="#connectee" style="--i:1">Maison connectée</a>
-<a href="#realisations" style="--i:2">Réalisations</a>
-<a href="#contact" style="--i:3">Contact</a>
-<a class="btn btn-p" href="#contact" style="--i:4">Demander un devis</a>
+<a href="#depannage" style="--i:1">Dépannage</a>
+<a href="#connectee" style="--i:2">Maison connectée</a>
+<a href="#realisations" style="--i:3">Réalisations</a>
+<a href="#contact" style="--i:4">Contact</a>
+<a class="btn btn-p" href="#contact" style="--i:5">Demander un devis</a>
 </nav>
 <main id="top">
 
@@ -311,6 +313,78 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:-.02em
 </section>
 
 <style>
+.dep-in{padding-block:clamp(64px,8vw,104px);display:flex;flex-direction:column;gap:clamp(28px,4vw,48px)}
+.dep-h{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:20px 64px;align-items:end}
+.dep-h .h2{margin-top:16px}
+.dep-l{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:16px}
+.dep-l li{display:grid}
+.dep-c{display:grid;grid-template-columns:40px minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:6px 18px;padding:24px;background:var(--surface);border:1px solid var(--line);border-radius:14px;transition:border-color .3s,transform .4s var(--ease),box-shadow .4s}
+.dep-c .ico{grid-row:1/3;stroke:var(--accent)}
+.dep-c h3{font-size:24px;line-height:1.2}
+.dep-c p{margin:0;color:var(--muted);font-size:16px;line-height:1.5}
+.dep-c .dep-g{grid-column:1/-1;align-self:end;margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:15px;color:var(--ink)}
+.dep-g b{display:block;font-weight:600;color:var(--accent)}
+@media (hover:hover){.dep-c:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 18px 32px -24px rgba(21,24,27,.5)}}
+.dep-f{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:20px 48px;align-items:center}
+.dep-f p{margin:0;color:var(--muted);text-wrap:pretty}
+.dep-f b{color:var(--ink);font-weight:600}
+.dep-f .btn{justify-self:start}
+@media (max-width:640px){.dep-l{gap:12px}.dep-c{padding:20px 18px;gap:4px 14px}.dep-c h3{font-size:22px}.dep-c p{font-size:15px}.dep-f .btn{justify-self:stretch;justify-content:center}}
+</style>
+<section class="dep" id="depannage">
+<div class="wrap dep-in">
+<div class="dep-h" data-reveal>
+<div><p class="eyebrow">Dépannage urgent</p>
+<h2 class="h2">Un souci chez vous&nbsp;? On&nbsp;vient réparer.</h2></div>
+<p class="lead">Locataire ou propriétaire, dites-nous ce qui se passe&nbsp;: nous cherchons la panne, puis nous réparons.</p>
+</div>
+<ul class="dep-l">
+<li data-reveal style="--d:0.00s"><a class="dep-c" href="#contact" data-service="Plomberie" data-urgent>
+<svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 5c6.500 8.500 10 13 10 18a10 10 0 0 1-20 0c0-5 3.500-9.500 10-18z"/><path d="M15 24a5 5 0 0 0 5 5"/></svg>
+<h3>Fuite d'eau</h3>
+<p>Tuyau percé, robinet qui coule, WC qui fuit.</p>
+<p class="dep-g"><b>En attendant</b> Fermez l'arrivée d'eau générale.</p>
+</a></li>
+<li data-reveal style="--d:0.08s"><a class="dep-c" href="#contact" data-service="Plomberie" data-urgent>
+<svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 10h28M9 10v5a11 11 0 0 0 22 0v-5M20 26v9M14 35h12"/><path d="M16 15l8 6M24 15l-8 6"/></svg>
+<h3>Évacuation bouchée</h3>
+<p>Évier, douche ou WC qui ne se vide plus.</p>
+<p class="dep-g"><b>En attendant</b> Arrêtez de faire couler l'eau.</p>
+</a></li>
+<li data-reveal style="--d:0.16s"><a class="dep-c" href="#contact" data-service="Électricité" data-urgent>
+<svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><path d="M22 4 9 23h9l-2 13 14-20h-9z"/></svg>
+<h3>Panne électrique</h3>
+<p>Plus de courant, disjoncteur qui saute, prise qui chauffe.</p>
+<p class="dep-g"><b>En attendant</b> Coupez le circuit au tableau et n'y touchez plus.</p>
+</a></li>
+<li data-reveal style="--d:0.00s"><a class="dep-c" href="#contact" data-service="Toiture" data-urgent>
+<svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 20 20 6l16 14"/><path d="M9 19v14h22V19"/><path d="M20 19c2 2.700 3 4 3 5.500a3 3 0 0 1-6 0c0-1.500 1-2.800 3-5.500z"/></svg>
+<h3>Toit qui fuit</h3>
+<p>Infiltration, tuiles déplacées ou arrachées par le vent.</p>
+<p class="dep-g"><b>En attendant</b> Protégez l'intérieur et ne montez pas sur le toit.</p>
+</a></li>
+<li data-reveal style="--d:0.08s"><a class="dep-c" href="#contact" data-service="Châssis et portes" data-urgent>
+<svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><path d="M10 35V5h20v30M5 35h30"/><circle cx="25" cy="21" r="1.600"/><path d="M15 12h10"/></svg>
+<h3>Porte ou fenêtre bloquée</h3>
+<p>Porte d'entrée, châssis ou porte de garage qui ne ferme plus.</p>
+<p class="dep-g"><b>En attendant</b> Ne forcez pas le mécanisme.</p>
+</a></li>
+<li data-reveal style="--d:0.16s"><a class="dep-c" href="#contact" data-service="Ventilation et VMC" data-urgent>
+<svg class="ico" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="15"/><path d="M20 20c0-6 2-9 5-9s3 5-5 9zM20 20c6 0 9 2 9 5s-5 3-9-5zM20 20c0 6-2 9-5 9s-3-5 5-9zM20 20c-6 0-9-2-9-5s5-3 9 5z"/></svg>
+<h3>Ventilation en panne</h3>
+<p>VMC arrêtée ou bruyante, humidité qui s'installe.</p>
+<p class="dep-g"><b>En attendant</b> Aérez les pièces humides.</p>
+</a></li>
+</ul>
+<div class="dep-f" data-reveal>
+<p><b>Vous êtes locataire&nbsp;?</b> Prévenez aussi votre propriétaire ou votre syndic avant les travaux.</p>
+<p><b>Danger immédiat</b> (incendie, odeur de gaz)&nbsp;? Sortez et appelez d'abord le <a href="tel:112" style="text-decoration:underline">112</a>.</p>
+<a class="btn btn-p" href="#contact" data-urgent>Signaler une urgence <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></a>
+</div>
+</div>
+</section>
+
+<style>
 .smart{background:var(--night);color:#E9EDEB;overflow:clip}
 .smart-in{padding-block:clamp(64px,8vw,112px);display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:48px 56px;align-items:center}
 .smart .eyebrow{color:#7FD1AE}
@@ -503,7 +577,7 @@ form .btn{justify-self:start}
 <div class="box" data-reveal>
 <div class="info">
 <h2 class="h2">Parlons de vos travaux</h2>
-<p class="lead">Décrivez ce que vous voulez faire, avec quelques photos si possible. On revient vers vous avec un devis.</p>
+<p class="lead">Décrivez ce que vous voulez faire, avec quelques photos si possible. On revient vers vous avec un devis. Pour une urgence, choisissez «&nbsp;Un dépannage urgent&nbsp;».</p>
 <dl>
 <dt>Téléphone</dt><dd>[TÉLÉPHONE]</dd>
 <dt>E-mail</dt><dd>[EMAIL DE CONTACT]</dd>
@@ -513,6 +587,16 @@ form .btn{justify-self:start}
 <form id="devis" novalidate>
 <label class="f">Votre nom<input type="text" name="nom" autocomplete="name" required></label>
 <label class="f">Téléphone ou e-mail<input type="text" name="contact" autocomplete="email" required></label>
+<fieldset class="chips">
+<legend>Votre demande</legend>
+<label><input type="radio" name="demande" value="Devis" checked><span>Un devis</span></label>
+<label><input type="radio" name="demande" value="Dépannage urgent"><span>Un dépannage urgent</span></label>
+</fieldset>
+<fieldset class="chips">
+<legend>Vous êtes (facultatif)</legend>
+<label><input type="radio" name="statut" value="Propriétaire"><span>Propriétaire</span></label>
+<label><input type="radio" name="statut" value="Locataire"><span>Locataire</span></label>
+</fieldset>
 <fieldset class="chips">
 <legend>Travaux concernés</legend>
 <label><input type="checkbox" name="travaux" value="Peinture"><span>Peinture</span></label>
@@ -524,7 +608,7 @@ form .btn{justify-self:start}
 <label><input type="checkbox" name="travaux" value="Caméras"><span>Caméras</span></label>
 <label><input type="checkbox" name="travaux" value="Maison connectée"><span>Maison connectée</span></label>
 </fieldset>
-<label class="f">Votre projet<textarea name="message" required></textarea></label>
+<label class="f">Votre projet ou votre problème<textarea name="message" required></textarea></label>
 <button class="btn btn-p" type="submit">Préparer ma demande <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></button>
 <p class="note" id="devis-note" aria-live="polite"></p>
 </form>
@@ -616,9 +700,10 @@ form .btn{justify-self:start}
   new IntersectionObserver(function (es) { pastHero = !es[0].isIntersecting; dockState(); }).observe(d.querySelector('.hero .cta'));
   new IntersectionObserver(function (es) { atContact = es[0].isIntersecting; dockState(); }, { threshold: 0.15 }).observe(contact);
 
-  // Un clic sur un service le coche dans le formulaire
-  d.querySelectorAll('.row[data-service]').forEach(function (a) {
+  // Un clic sur un service ou une panne le coche dans le formulaire
+  d.querySelectorAll('[data-service],[data-urgent]').forEach(function (a) {
     a.addEventListener('click', function () {
+      d.querySelector('.chips input[value="' + (a.hasAttribute('data-urgent') ? 'Dépannage urgent' : 'Devis') + '"]').checked = true;
       var box = d.querySelector('.chips input[value="' + a.dataset.service + '"]');
       if (box) box.checked = true;
     });
@@ -847,11 +932,12 @@ form .btn{justify-self:start}
     e.preventDefault();
     var data = new FormData(form);
     var nom = (data.get('nom') || '').trim(), contact = (data.get('contact') || '').trim(), msg = (data.get('message') || '').trim();
-    if (!nom || !contact || !msg) { note.textContent = 'Il manque votre nom, un moyen de vous joindre ou la description du projet.'; return; }
+    if (!nom || !contact || !msg) { note.textContent = 'Il manque votre nom, un moyen de vous joindre ou la description de votre demande.'; return; }
     var travaux = data.getAll('travaux').join(', ') || 'Non précisé';
-    var body = 'Nom : ' + nom + '\nContact : ' + contact + '\nTravaux : ' + travaux + '\n\n' + msg;
+    var urgent = data.get('demande') === 'Dépannage urgent';
+    var body = 'Demande : ' + data.get('demande') + '\nNom : ' + nom + (data.get('statut') ? ' (' + data.get('statut').toLowerCase() + ')' : '') + '\nContact : ' + contact + '\nTravaux : ' + travaux + '\n\n' + msg;
     if (CONTACT_EMAIL) {
-      window.location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent('Demande de devis') + '&body=' + encodeURIComponent(body);
+      window.location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(urgent ? 'URGENT : demande de dépannage' : 'Demande de devis') + '&body=' + encodeURIComponent(body);
       note.textContent = 'Votre messagerie s’ouvre avec la demande pré-remplie : il reste à l’envoyer.';
     } else {
       note.textContent = 'Demande prête. L’envoi sera branché sur l’adresse e-mail de Bakar Hills à la mise en ligne.';
