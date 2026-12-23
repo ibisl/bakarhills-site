@@ -3,6 +3,7 @@
   Require all denied
 </FilesMatch>
 RedirectMatch 404 /\.git
+RedirectMatch 404 ^/blender(/|$)
 
 # Forcer HTTPS : toute visite en http:// est renvoyée vers https://
 RewriteEngine On
