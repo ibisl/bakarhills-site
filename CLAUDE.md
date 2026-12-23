@@ -22,8 +22,9 @@ maison connectée. »
 
 - `index.html` : tout le site (HTML + CSS + JS inline).
 - `img/maison/` : images et films de la maison connectée (environ 2,3 Mo en tout, à garder sous 3 Mo).
+- `img/accueil/` : maison de jour de l'accueil (environ 140 Ko, à garder léger : chargée en premier).
 - `blender/` : `maison.py` (construit la scène 3D et calcule les images) et `exporter.py` (prépare
-  `img/maison/`). Dossier bloqué par `.htaccess`, jamais servi.
+  `img/maison/` et `img/accueil/`). Dossier bloqué par `.htaccess`, jamais servi.
 - `.htaccess` : empêche le serveur de servir les fichiers internes (ce fichier, `.git`…).
 - `CLAUDE.md` : ce document.
 
@@ -40,10 +41,12 @@ Sections, dans l'ordre :
 
 1. **En-tête fixe** (`.top`) : se cache au défilement vers le bas, barre de progression en haut.
    Sur mobile (≤ 900 px) : bouton burger (`.burger`) qui ouvre le menu plein écran (`.mnav`).
-2. **Héros** (`.hero`) : titre animé mot par mot, SVG d'une maison qui se dessine, se fait
-   repeindre, reçoit une caméra puis se connecte à un téléphone. Effet de profondeur à la
-   souris (pointeur fin uniquement). Les pastilles « Rénovée / Sécurisée / Connectée »
-   s'allument en rythme.
+2. **Héros** (`.hero`) : titre animé mot par mot et la maison 3D de la démo, en plein jour (`.art`).
+   Elle est d'abord abîmée (`.avant`), un balayage la rénove (`.renovee`), puis viennent la caméra,
+   le wifi, les lumières et le téléphone, en rythme avec les pastilles « Rénovée / Sécurisée /
+   Connectée ». Images de `img/accueil/` superposées et animées en CSS ; l'animation attend les
+   images (classe `wait`, 3 s au plus). Effet de profondeur à la souris (pointeur fin uniquement).
+   Avec `prefers-reduced-motion` : maison finie, sans mouvement.
 3. **Bandeau défilant** (`.ticker`) : liste des métiers en boucle (police Inter, un mot sur
    deux en vert). Le contenu est dupliqué deux fois pour la boucle : modifier les deux.
 4. **Services** (`#services`) : deux familles de 4 lignes (`.row`). Chaque ligne a une icône
@@ -99,9 +102,11 @@ Sections, dans l'ordre :
    chaque clip dans son sous-dossier :
    - `etats/` : clip `etat`, images `512,513,514,515,516,517,518,519,772,773,774,775` ;
    - `calques/` : clip `calque`, images `0:9:1` ;
-   - `films/` : clips `in` et `out`, images `0:150:1`.
+   - `films/` : clips `in` et `out`, images `0:150:1` ;
+   - `jour/` (accueil) : clip `jour`, images `0:6:1`.
 2. Préparer `img/maison/` avec `blender/exporter.py` (commandes en haut du fichier ; films à
    1500 kbit/s, clip `in` vers `arrive.mp4`, `out` vers `pars.mp4`).
+   Accueil : `python blender/exporter.py accueil DOSSIER/jour img/accueil` (affiche les positions CSS).
 3. Si le cadrage change, reprendre les positions CSS des calques (affichées par `exporter.py images`),
    les `.hot` et les `zones` du script.
 

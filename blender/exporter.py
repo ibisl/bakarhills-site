@@ -1,6 +1,7 @@
 # Prépare les fichiers de img/maison/ à partir des images calculées par maison.py (Python 3 + Pillow).
 # python exporter.py images DOSSIER_RENDU DOSSIER_IMG      -> états et calques en WebP
 # python exporter.py aplats DOSSIER_RENDU DOSSIER_APLATS   -> images des films posées sur le fond #12161A
+# python exporter.py accueil DOSSIER_JOUR DOSSIER_IMG      -> maison de jour de l'accueil (jour_000 à jour_005)
 # blender --background --factory-startup --python exporter.py -- film DOSSIER_APLATS CLIP SORTIE.mp4 KBITS
 # DOSSIER_RENDU contient etats/, calques/ et films/ (PNG 1200 x 960).
 import os, sys
@@ -31,6 +32,30 @@ def images(src, dst):
         x0, y0, x1, y1 = x0 - 2, y0 - 2, x1 + 2, y1 + 2
         im.crop((x0, y0, x1, y1)).save(f'{dst}/{nom}.webp', quality=90, method=6)
         print(f'{nom}: left:{x0 / 12:.3f}%;top:{(y0 - HAUT) / 8.4:.3f}%;width:{(x1 - x0) / 12:.3f}%  ({x1 - x0} x {y1 - y0})')
+
+
+def accueil(src, dst):
+    from PIL import Image, ImageChops, ImageFilter
+    os.makedirs(dst, exist_ok=True)
+    W, H = 1200, 860  # on garde y de 100 à 960
+    def lire(n): return Image.open(f'{src}/jour_{n:03d}.png').convert('RGBA').crop((0, HAUT, W, HAUT + H))
+    def bord(x, y):  # l'ombre au sol s'efface avant le bord de l'image
+        return max(0, min(1, x / 40, (W - 1 - x) / 70, (H - 1 - y) / 30))
+    fondu = Image.new('L', (W, H)); fondu.putdata([int(255 * bord(x, y)) for y in range(H) for x in range(W)])
+    def entier(n, nom):
+        im = lire(n); a = im.getchannel('A').point(lambda v: max(0, v - 10) * 255 // 245)
+        im.putalpha(ImageChops.multiply(a, fondu)); im.save(f'{dst}/{nom}.webp', quality=82, alpha_quality=80, method=6)
+    def morceau(n, nom, boite, flou):  # posé sur « renovee », bords fondus
+        im = lire(n).crop(boite); w, h = im.size; m = Image.new('L', (w, h), 0)
+        m.paste(255, (flou, flou, w - flou, h - flou)); m = m.filter(ImageFilter.GaussianBlur(flou / 2.5)) if flou else m.point(lambda v: 255)
+        im.putalpha(ImageChops.multiply(im.getchannel('A'), m)); im.save(f'{dst}/{nom}.webp', quality=84, method=6)
+        x, y, *_ = boite; print(f'{nom}: left:{x / 12:.3f}%;top:{y / 8.6:.3f}%;width:{w / 12:.3f}%  ({w} x {h})')
+    entier(0, 'avant'); entier(1, 'renovee')
+    morceau(2, 'camera', (860, 380, 950, 460), 6)
+    morceau(3, 'lumieres', (400, 200, 780, 640), 24)
+    morceau(3, 'wifi', (535, 86, 645, 158), 0)
+    boite = lire(4).getbbox()
+    morceau(4, 'tel-0', boite, 0); morceau(5, 'tel-1', boite, 0)
 
 
 def aplats(src, dst):
@@ -91,4 +116,4 @@ def film(src, clip, sortie, kbits):
     debut_rapide(sortie); print('FILM', sortie, os.path.getsize(sortie))
 
 
-{'images': images, 'aplats': aplats, 'film': film}[A[0]](*A[1:])
+{'images': images, 'accueil': accueil, 'aplats': aplats, 'film': film}[A[0]](*A[1:])
