@@ -46,9 +46,12 @@ Sections, dans l'ordre :
 4. **Services** (`#services`) : deux familles de 4 lignes (`.row`). Chaque ligne a une icône
    SVG animée au survol et `data-service` : un clic coche le service correspondant dans le
    formulaire de devis.
-5. **Démo maison connectée** (`#connectee`, fond sombre) : 4 interrupteurs (`.sw`,
+5. **Démo maison connectée** (`#connectee`, fond sombre) : 6 interrupteurs (`.sw`,
    `role="switch"`) qui pilotent la maison SVG (`.scene`) : fenêtres, caméra, chauffage
-   (17° → 21° animé), verrou. Ils s'allument tout seuls à la première apparition.
+   (17° → 21° animé), verrou, volets roulants, ventilation. Ils s'allument tout seuls à la première
+   apparition, sauf les volets (ils cacheraient les lumières). Une tuile « Consommation »
+   (`.meter`) affiche des kW d'illustration recalculés selon ce qui est allumé. Deux boutons de scénario (`.scn` : « Je pars »,
+   « Bonne nuit ») règlent tous les interrupteurs d'un coup.
    Sur mobile, la maison est collante au-dessus des interrupteurs (`position: sticky` ;
    le parent utilise `overflow: clip`, pas `hidden`, sinon le sticky casse).
 6. **Réalisations** (`#realisations`) : galerie horizontale à scroll-snap, boutons
