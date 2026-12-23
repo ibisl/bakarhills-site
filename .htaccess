@@ -4,5 +4,10 @@
 </FilesMatch>
 RedirectMatch 404 /\.git
 
+# Forcer HTTPS : toute visite en http:// est renvoyée vers https://
+RewriteEngine On
+RewriteCond %{SERVER_PORT} 80
+RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+
 # Page d'accueil
 DirectoryIndex index.html
