@@ -336,60 +336,72 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:-.02em
 
 <style>
 .smart{background:var(--night);color:#E9EDEB;overflow:clip}
-.smart-in{padding-block:clamp(64px,8vw,112px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:48px 64px;align-items:center}
+.smart-in{padding-block:clamp(64px,8vw,112px);display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:48px 56px;align-items:center}
 .smart .eyebrow{color:#7FD1AE}
 .smart .h2{margin-top:16px}
 .smart .lead{color:#A9B4B0;margin-top:18px}
-.panel{margin-top:32px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:460px}
-.sw{appearance:none;text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:16px;min-height:98px;padding:16px;border-radius:14px;border:1px solid #2B343A;background:#1B2126;color:inherit;font:500 16px/1.2 var(--sans);cursor:pointer;transition:background .35s,border-color .35s,transform .25s var(--ease)}
-.sw:active{transform:scale(.97)}
-.sw-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.sw small{font:400 14px/1 var(--sans);color:#93A09B}
-.tg{flex:none;position:relative;width:46px;height:26px;border-radius:99px;background:#39444B;transition:background .35s}
-.tg::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .35s var(--ease)}
+.smart :focus-visible{outline-color:#7FD1AE}
+.panel{margin-top:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.scn{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:8px}
+.scn button{appearance:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;min-height:84px;padding:12px 6px;border-radius:14px;border:1px solid #3E7A63;background:#18241F;color:#E9EDEB;font:500 15px/1.1 var(--sans);cursor:pointer;transition:background .3s,border-color .3s,color .3s,transform .25s var(--ease)}
+.scn svg,.sw>svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.scn svg{width:26px;height:26px;color:#7FD1AE}
+.scn button.now{background:#7FD1AE;border-color:#7FD1AE;color:#12161A}.scn button.now svg{color:#12161A}
+@media (hover:hover){.scn button:not(.now):hover{background:#1F2F29}}
+.scn button:active,.sw:active{transform:scale(.97)}
+.sw{appearance:none;text-align:left;display:grid;grid-template-columns:22px minmax(0,1fr) 34px;align-items:center;gap:4px 12px;min-height:64px;padding:10px 14px;border-radius:14px;border:1px solid #2B343A;background:#1B2126;color:inherit;font:500 15px/1.2 var(--sans);cursor:pointer;transition:background .35s,border-color .35s,transform .25s var(--ease)}
+.sw:first-of-type{grid-column:1/-1}
+.sw>svg{color:#93A09B;transition:color .35s}
+.sw small{display:block;margin-top:5px;font:400 13px/1 var(--sans);color:#93A09B;white-space:nowrap}
+.tg{position:relative;width:34px;height:20px;border-radius:99px;background:#39444B;transition:background .35s}
+.tg::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .35s var(--ease)}
 .sw[aria-checked=true]{background:#1F2F29;border-color:#3E7A63}
 .sw[aria-checked=true] .tg{background:#3FA37F}
-.sw[aria-checked=true] .tg::after{transform:translateX(20px)}
-.sw[aria-checked=true] small{color:#7FD1AE}
-.scene{display:block;width:100%;height:auto;overflow:visible}
-.scene .ln{fill:none;stroke:#C9D2CE;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.scene .win{fill:#232B31;stroke:#C9D2CE;stroke-width:1.8;transition:fill .6s,filter .6s}
-.scene.on-lights .win{fill:var(--warm);filter:drop-shadow(0 0 14px rgba(242,193,78,.75))}
-.scene .pool{opacity:0;transition:opacity .8s}.scene.on-lights .pool{opacity:.2}
-.scene .heat{opacity:0;transition:opacity 1s}.scene.on-heat .heat{opacity:.2}
-.scene .wave{opacity:0;transition:opacity .6s}
-.scene.on-heat .wave{opacity:1;animation:wave 2.4s ease-in-out infinite;animation-delay:var(--t,0s)}
-.scene .cone2{opacity:0;transition:opacity .6s;transform-origin:441px 225px}
-.scene.on-cam .cone2{opacity:1;animation:sweep 4.5s ease-in-out infinite alternate}
-.scene .rec{opacity:0}.scene.on-cam .rec{opacity:1;animation:blink 1.2s steps(2,start) infinite}
-.scene .shackle{transform-box:fill-box;transform-origin:100% 100%;transform:rotate(-38deg);transition:transform .45s var(--ease)}
-.scene.on-lock .shackle{transform:none}
-.scene .lock,.scene .doorl{transition:stroke .4s}
-.scene.on-lock .lock,.scene.on-lock .doorl{stroke:#7FD1AE}
-.scene .shut{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0);transition:transform .7s var(--ease)}
-.scene.on-shut .shut{transform:none}
-.scene.on-shut rect.win{filter:none}
-.scene .air{opacity:0;stroke:#9CC7E0;stroke-dasharray:12 22;transition:opacity .6s}
-.scene.on-vent .air{opacity:1;animation:flow 1.8s linear infinite;animation-delay:var(--t,0s)}
-@keyframes flow{to{stroke-dashoffset:-34}}
-.scn{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.scn button{appearance:none;min-height:48px;padding:0 16px;border-radius:99px;border:1px solid #3E7A63;background:none;color:#E9EDEB;font:500 16px/1 var(--sans);cursor:pointer;transition:background .3s,transform .25s var(--ease)}
-@media (hover:hover){.scn button:hover{background:#1F2F29}}
-.scn button:active{transform:scale(.97)}
-.meter{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:12px 16px;border-radius:14px;border:1px dashed #2B343A;font:500 16px/1.2 var(--sans)}
-.meter small{font:400 14px/1 var(--sans);color:#93A09B;margin-left:6px;white-space:nowrap}
-.meter b{font:400 26px/1 var(--serif);color:#E9EDEB;font-variant-numeric:tabular-nums}
-.scene .star{animation:tw 3.2s ease-in-out infinite;animation-delay:var(--t,0s)}
-.scene .hub path{animation:pulse 2.6s ease-in-out infinite;animation-delay:var(--t,0s)}
-@keyframes wave{50%{transform:translateY(-8px)}}
-@keyframes blink{50%{opacity:0}}
-@keyframes tw{50%{opacity:.2}}
+.sw[aria-checked=true] .tg::after{transform:translateX(14px)}
+.sw[aria-checked=true] small,.sw[aria-checked=true]>svg{color:#7FD1AE}
+.sw[data-k=lights][aria-checked=true]{background:#2D2718;border-color:#8A6F2C}
+.sw[data-k=lights][aria-checked=true] .tg{background:#C9982B}
+.sw[data-k=lights][aria-checked=true] small,.sw[data-k=lights][aria-checked=true]>svg{color:var(--warm)}
+.stage{position:relative;aspect-ratio:10/7}
+.stage>*{position:absolute}
+.stage>canvas,.stage>video,.stage>.fixe{inset:0;width:100%;height:100%;display:block}
+.stage>video{opacity:0;transition:opacity .25s;pointer-events:none}
+.stage.film>video{opacity:1}
+.stage img{display:block;width:100%;height:auto}
+.lay{pointer-events:none;opacity:0;transition:opacity .45s}
+.stage.on-cam .l-on,.stage.on-cam .l-cone,.stage.on-lock .l-lock,.stage.on-heat .l-puff,.stage.on-vent .l-air,.stage.on-zzz .l-z{opacity:1}
+.l-rig{left:73.5%;top:47.857%;width:3.917%;transform-origin:77.7% 25.7%;opacity:1}
+.l-on{left:73.5%;top:47.857%;width:3.917%;transform-origin:77.7% 25.7%}
+.l-cone{left:58.583%;top:51.19%;width:16%;transform-origin:112% -10%}
+.stage.on-cam .l-rig,.stage.on-cam .l-on,.stage.on-cam .l-cone{animation:regard 8s ease-in-out infinite}
+@keyframes regard{25%{transform:rotate(-5deg)}70%{transform:rotate(6deg)}}
+.l-lock{left:49.833%;top:49.762%;width:1.333%;filter:drop-shadow(0 0 5px rgba(107,224,174,.9))}
+.l-puff{left:56.833%;top:3.095%;width:4.5%}
+.stage.on-heat .l-puff{animation:fumee 3.6s linear infinite both;animation-delay:calc(var(--i)*-.9s)}
+@keyframes fumee{0%{transform:translate(-2%,146%) scale(0)}25%{transform:translate(14%,104%) scale(.62)}70%{transform:translate(-12%,28%) scale(1);opacity:1}100%{transform:translate(12%,-20%) scale(.7);opacity:0}}
+.l-air{left:49.667%;top:37.024%;width:3.833%}
+.stage.on-vent .l-air{animation:souffle 1.9s ease-out infinite}
+@keyframes souffle{0%{transform:translate(26%,-24%) scale(.7);opacity:0}35%{opacity:1}100%{transform:translate(-22%,20%) scale(1.05);opacity:0}}
+.l-z{left:var(--x);top:var(--y);width:var(--w)}
+.stage.on-zzz .l-z{animation:dodo 3.6s ease-in-out infinite both;animation-delay:calc(var(--i)*.45s)}
+@keyframes dodo{0%,100%{transform:translate(20%,40%) scale(.75);opacity:0}30%,75%{opacity:1}90%{transform:translate(-20%,-30%) scale(1.08);opacity:0}}
+.hot{cursor:pointer;border-radius:10px;-webkit-tap-highlight-color:transparent}
+.hot::after{content:attr(data-nom);position:absolute;left:50%;bottom:calc(100% + 4px);transform:translate(-50%,4px);padding:7px 10px;border-radius:8px;background:#E9EDEB;color:#12161A;font:500 13px/1 var(--sans);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+@media (hover:hover){.hot:hover{box-shadow:0 0 0 1.5px rgba(233,237,235,.55)}.hot:hover::after{opacity:1;transform:translate(-50%,0)}}
+.infos{display:flex;justify-content:center;gap:12px 40px;margin:4px 0 0;padding:14px 0 0;border-top:1px solid #2B343A}
+.infos div{display:flex;align-items:baseline;gap:12px}
+.infos dt{font:400 14px/1 var(--sans);color:#93A09B}
+.infos dd{margin:0;font:400 24px/1 var(--serif);color:#E9EDEB;font-variant-numeric:tabular-nums}
+@media (min-width:901px) and (max-width:1100px){.smart-in{grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:32px}}
 @media (max-width:900px){
 .smart-in{display:flex;flex-direction:column;align-items:stretch;gap:24px}
-.smart-in>div:last-child{order:-1;position:sticky;top:8px;z-index:2;background:var(--night);margin-inline:calc(var(--pad)*-1);padding:8px var(--pad) 4px}
-.scene{max-height:42vh}
-.panel{margin-top:24px;gap:10px}
-.sw{min-height:84px;padding:14px}.scn{gap:10px}
+.smart-in>div:last-child{order:-1;position:sticky;top:0;z-index:2;background:var(--night);margin-inline:calc(var(--pad)*-1);padding:8px 0 12px;border-bottom:1px solid #2B343A}
+.stage{width:min(100%,60vh);margin-inline:auto}
+.infos{border-top:0;padding-top:2px}.infos dd{font-size:20px}
+.sw{grid-template-columns:22px minmax(0,1fr) auto;padding:12px}
+.sw>span:nth-of-type(1){grid-column:1/-1;grid-row:2}
+.sw .tg{grid-column:3;grid-row:1}
+.sw:first-of-type>span:nth-of-type(1){grid-column:2;grid-row:1}
 }
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 </style>
@@ -398,54 +410,51 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:-.02em
 <div>
 <p class="eyebrow" data-reveal>Maison connectée · Démonstration</p>
 <h2 class="h2" data-reveal style="--d:.08s">Essayez, la maison répond.</h2>
-<p class="lead" data-reveal style="--d:.16s">Ces interrupteurs pilotent la maison dessinée ici. Chez vous, vous ferez la même chose depuis votre téléphone.</p>
+<p class="lead" data-reveal style="--d:.16s">Choisissez un scénario, un interrupteur, ou touchez la maison : une fenêtre, le garage, la porte. Chez vous, vous ferez la même chose depuis votre téléphone.</p>
 <div class="panel" data-reveal style="--d:.24s">
-<button class="sw" type="button" role="switch" aria-checked="false" data-k="lights"><span class="sw-top"><span>Éclairage</span><span class="tg" aria-hidden="true"></span></span><small>Éteint</small></button>
-<button class="sw" type="button" role="switch" aria-checked="false" data-k="cam"><span class="sw-top"><span>Caméras</span><span class="tg" aria-hidden="true"></span></span><small>En veille</small></button>
-<button class="sw" type="button" role="switch" aria-checked="false" data-k="heat"><span class="sw-top"><span>Chauffage</span><span class="tg" aria-hidden="true"></span></span><small>17°</small></button>
-<button class="sw" type="button" role="switch" aria-checked="false" data-k="lock"><span class="sw-top"><span>Porte</span><span class="tg" aria-hidden="true"></span></span><small>Déverrouillée</small></button>
-<button class="sw" type="button" role="switch" aria-checked="false" data-k="shut"><span class="sw-top"><span>Volets</span><span class="tg" aria-hidden="true"></span></span><small>Ouverts</small></button>
-<button class="sw" type="button" role="switch" aria-checked="false" data-k="vent"><span class="sw-top"><span>Ventilation</span><span class="tg" aria-hidden="true"></span></span><small>À l'arrêt</small></button>
-<div class="scn" role="group" aria-label="Scénarios"><button type="button" data-scn="pars">Je pars</button><button type="button" data-scn="nuit">Bonne nuit</button></div>
-<div class="meter"><span>Consommation<small>en direct</small></span><b><span id="conso">0,2</span> kW</b></div>
+<div class="scn" role="group" aria-label="Scénarios">
+<button type="button" data-scn="arrive"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7M5.500 9.500V20h13V9.500M12 9.500v6.500M9.200 13.300 12 16l2.800-2.700"/></svg>J'arrive</button>
+<button type="button" data-scn="pars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16v-3.500l2-5h9l3 5 2 .8V16h-2M4 16h2M10 16h4M5 12h12"/><circle cx="8" cy="16.500" r="2"/><circle cx="16" cy="16.500" r="2"/></svg>Je pars</button>
+<button type="button" data-scn="nuit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10zM15 4h4l-4 5h4"/></svg>Bonne nuit</button>
+</div>
+<button class="sw" type="button" role="switch" aria-checked="false" data-k="lights"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17.500h6M10 20.500h4M8.500 14.500a6 6 0 1 1 7 0c-.6.5-.8 1.200-.8 3H9.300c0-1.800-.2-2.500-.8-3z"/></svg><span>Éclairage<small>Éteint</small></span><span class="tg" aria-hidden="true"></span></button>
+<button class="sw" type="button" role="switch" aria-checked="true" data-k="shut"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16M5.500 4v16h13V4M5.500 8h13M5.500 12h13M5.500 16h13"/></svg><span>Volets<small>Fermés</small></span><span class="tg" aria-hidden="true"></span></button>
+<button class="sw" type="button" role="switch" aria-checked="false" data-k="garage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V9l9-5 9 5v11M7 20v-8h10v8M7 15h10"/></svg><span>Garage<small>Fermé</small></span><span class="tg" aria-hidden="true"></span></button>
+<button class="sw" type="button" role="switch" aria-checked="true" data-k="lock"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Porte<small>Verrouillée</small></span><span class="tg" aria-hidden="true"></span></button>
+<button class="sw" type="button" role="switch" aria-checked="true" data-k="cam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.500 16 5l1.500 5L6 13.500zM17 7l3 .5M8 13v5H4M4 15.500v5"/></svg><span>Caméras<small>Actives</small></span><span class="tg" aria-hidden="true"></span></button>
+<button class="sw" type="button" role="switch" aria-checked="false" data-k="heat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 13.500V5.500a2 2 0 1 0-4 0v8a4 4 0 1 0 4 0zM12 9v7"/></svg><span>Chauffage<small>17°</small></span><span class="tg" aria-hidden="true"></span></button>
+<button class="sw" type="button" role="switch" aria-checked="false" data-k="vent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h11a2.500 2.500 0 1 0-2.500-2.500M3 13h15a2.500 2.500 0 1 1-2.500 2.500M3 17h7a2 2 0 1 1-2 2"/></svg><span>Ventilation<small>À l'arrêt</small></span><span class="tg" aria-hidden="true"></span></button>
 </div>
 <p class="sr" id="smart-live" aria-live="polite"></p>
 </div>
 <div data-reveal style="--d:.2s">
-<svg class="scene" viewBox="0 0 560 430" role="img" aria-label="Maison de nuit qui réagit aux interrupteurs : éclairage, caméras, chauffage, porte, volets roulants et ventilation">
-<g fill="#E9EDEB"><circle class="star" cx="52" cy="64" r="1.6"/><circle class="star" style="--t:.6s" cx="118" cy="30" r="1.3"/><circle class="star" style="--t:1.4s" cx="196" cy="58" r="1.5"/><circle class="star" style="--t:.9s" cx="352" cy="36" r="1.4"/><circle class="star" style="--t:2s" cx="418" cy="118" r="1.3"/><circle class="star" style="--t:1.7s" cx="528" cy="150" r="1.5"/><circle class="star" style="--t:.3s" cx="78" cy="168" r="1.2"/></g>
-<circle cx="486" cy="72" r="24" fill="#E9EDEB"/><circle cx="498" cy="63" r="22" fill="#12161A"/>
-<ellipse class="pool" cx="270" cy="384" rx="220" ry="12" fill="#F2C14E"/>
-<path class="ln" style="stroke:#3A454B" d="M30 380H530"/>
-<path class="cone2" d="M441 225 532 378H452z" fill="#7FD1AE" fill-opacity=".24"/>
-<rect x="140" y="210" width="260" height="170" fill="#1B2126"/>
-<rect class="heat" x="140" y="210" width="260" height="170" fill="#E2703A"/>
-<rect class="ln" x="140" y="210" width="260" height="170"/>
-<path d="M118 214 270 100l152 114z" fill="#232B31"/>
-<path class="ln" d="M118 214 270 100l152 114"/>
-<path class="ln" d="M330 145V112h28v54"/>
-<g class="ln" style="stroke:#E2A27F"><path class="wave" d="M338 102c-4-6 4-10 0-16s4-10 0-16"/><path class="wave" style="--t:.5s" d="M350 102c-4-6 4-10 0-16s4-10 0-16"/></g>
-<path class="ln" d="M190 160v-18h14v8"/>
-<g class="ln"><path class="air" d="M186 134c-8-6-16 4-24-2s-14 2-20-2"/><path class="air" style="--t:.6s" d="M190 124c-8-6-16 4-24-2s-14 2-20-2"/><path class="air" style="--t:1.1s" d="M184 114c-8-6-16 4-24-2s-14 2-20-2"/></g>
-<circle class="win" cx="270" cy="165" r="16"/>
-<rect class="win" x="165" y="245" width="56" height="56"/>
-<rect class="win" x="319" y="245" width="56" height="56"/>
-<path class="ln" style="stroke:#12161A;stroke-width:2.2" d="M193 245v56M165 273h56M347 245v56M319 273h56"/>
-<g class="shut"><rect x="165" y="245" width="56" height="56" fill="#2E383E"/><path class="ln" style="stroke-width:1.2" d="M165 253h56M165 261h56M165 269h56M165 277h56M165 285h56M165 293h56"/><rect class="ln" x="165" y="245" width="56" height="56"/></g>
-<g class="shut"><rect x="319" y="245" width="56" height="56" fill="#2E383E"/><path class="ln" style="stroke-width:1.2" d="M319 253h56M319 261h56M319 269h56M319 277h56M319 285h56M319 293h56"/><rect class="ln" x="319" y="245" width="56" height="56"/></g>
-<rect x="248" y="290" width="44" height="90" fill="#20272C"/>
-<path class="ln doorl" d="M248 380v-90h44v90"/>
-<g class="ln lock"><rect x="261" y="330" width="18" height="14" rx="2.500"/><path class="shackle" d="M265 330v-5a5 5 0 0 1 10 0v5"/></g>
-<path class="ln" d="M400 226h6"/>
-<rect class="ln" style="fill:#1B2126" x="406" y="218" width="28" height="14" rx="3"/>
-<rect class="ln" style="fill:#1B2126" x="434" y="221" width="7" height="8"/>
-<circle class="rec" cx="414" cy="225" r="2.6" fill="#FF5A5F"/>
-<g class="ln hub" style="stroke:#7FD1AE;stroke-width:2.4"><path d="M260.1 74.1A14 14 0 0 1 279.9 74.1"/><path style="--t:.25s" d="M251.6 65.6A26 26 0 0 1 288.4 65.6"/><path style="--t:.5s" d="M243.1 57.1A38 38 0 0 1 296.9 57.1"/></g>
-<circle cx="270" cy="85" r="3.4" fill="#7FD1AE"/>
-<rect x="18" y="238" width="96" height="78" rx="14" fill="#1B2126" stroke="#2B343A"/>
-<text x="66" y="262" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="600" letter-spacing="1.4" fill="#93A09B">INTÉRIEUR</text>
-<text id="temp" x="66" y="299" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="32" fill="#E9EDEB">17°</text>
-</svg>
+<div class="stage on-cam on-lock" role="img" aria-label="Maison de nuit en 3D qui réagit aux boutons : éclairage, volets, garage, porte, caméras, chauffage et ventilation">
+<img class="fixe" src="img/maison/e0v1g0.webp" width="1200" height="840" alt="" loading="lazy">
+<canvas width="1200" height="840"></canvas>
+<div class="lay l-cone"><img src="img/maison/faisceau.webp" width="192" height="171" alt="" loading="lazy"></div>
+<div class="lay l-rig"><img src="img/maison/cam-0.webp" width="47" height="42" alt="" loading="lazy"></div>
+<div class="lay l-on"><img src="img/maison/cam-1.webp" width="47" height="42" alt="" loading="lazy"></div>
+<div class="lay l-lock"><img src="img/maison/serrure.webp" width="16" height="22" alt="" loading="lazy"></div>
+<div class="lay l-puff" style="--i:0"><img src="img/maison/fumee.webp" width="54" height="56" alt="" loading="lazy"></div>
+<div class="lay l-puff" style="--i:1"><img src="img/maison/fumee.webp" width="54" height="56" alt="" loading="lazy"></div>
+<div class="lay l-puff" style="--i:2"><img src="img/maison/fumee.webp" width="54" height="56" alt="" loading="lazy"></div>
+<div class="lay l-puff" style="--i:3"><img src="img/maison/fumee.webp" width="54" height="56" alt="" loading="lazy"></div>
+<div class="lay l-z" style="--i:0;--x:42.333%;--y:16.19%;--w:2.25%"><img src="img/maison/z1.webp" width="27" height="28" alt="" loading="lazy"></div>
+<div class="lay l-z" style="--i:1;--x:39.667%;--y:11.31%;--w:2.667%"><img src="img/maison/z2.webp" width="32" height="35" alt="" loading="lazy"></div>
+<div class="lay l-z" style="--i:2;--x:36.167%;--y:5.476%;--w:3.5%"><img src="img/maison/z3.webp" width="42" height="45" alt="" loading="lazy"></div>
+<video data-film="arrive" data-src="img/maison/arrive.mp4" width="1200" height="840" muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+<video data-film="pars" data-src="img/maison/pars.mp4" width="1200" height="840" muted playsinline preload="none" tabindex="-1" aria-hidden="true"></video>
+<div class="lay l-air"><img src="img/maison/air.webp" width="46" height="57" alt="" loading="lazy"></div>
+<div class="hot" data-pour="lights" data-nom="Éclairage" style="left:37.4%;top:42%;width:5.8%;height:10.2%"></div>
+<div class="hot" data-pour="lights" data-nom="Éclairage" style="left:51%;top:45%;width:5.8%;height:10%"></div>
+<div class="hot" data-pour="lights" data-nom="Éclairage" style="left:44.6%;top:28.4%;width:5.4%;height:7.7%;border-radius:50%"></div>
+<div class="hot" data-pour="lock" data-nom="Porte" style="left:44.7%;top:44.5%;width:5.6%;height:13.5%"></div>
+<div class="hot" data-pour="garage" data-nom="Garage" style="left:60.8%;top:46.5%;width:12%;height:17.5%"></div>
+<div class="hot" data-pour="cam" data-nom="Caméras" style="left:73%;top:45.5%;width:6%;height:9%"></div>
+<div class="hot" data-pour="heat" data-nom="Chauffage" style="left:56%;top:11.5%;width:6%;height:14%"></div>
+<div class="hot" data-pour="vent" data-nom="Ventilation" style="left:50.4%;top:36%;width:5.6%;height:6%"></div>
+</div>
+<dl class="infos"><div><dt>Intérieur</dt><dd id="temp">17°</dd></div><div><dt>Consommation</dt><dd><span id="conso">0,3</span> kW</dd></div></dl>
 </div>
 </div>
 </section>
@@ -632,77 +641,208 @@ form .btn{justify-self:start}
     });
   });
 
-  // Démonstration maison connectée
-  var scene = d.querySelector('.scene'), temp = d.getElementById('temp'), live = d.getElementById('smart-live');
-  var conso = d.getElementById('conso'), watts = { lights: 0.3, cam: 0.1, heat: 1.5, vent: 0.1 }, kw = 0.2, rafK = 0;
-  var switches = d.querySelectorAll('.sw'), auto = true, shown = 17, raf = 0;
+  // Démonstration maison connectée : images fixes combinées dans un canvas, films pour deux scénarios
+  var stage = d.querySelector('.stage'), ctx = stage.querySelector('canvas').getContext('2d');
+  var temp = d.getElementById('temp'), live = d.getElementById('smart-live'), conso = d.getElementById('conso');
+  var watts = { lights: 0.3, cam: 0.1, heat: 1.5, vent: 0.1 }, kw = 0.3, rafK = 0, shown = 17, raf = 0;
+  var sw = {}, switches = d.querySelectorAll('.sw'), touched = false;
+  switches.forEach(function (b) { sw[b.dataset.k] = b; });
   var words = {
-    lights: ['Éteint', 'Allumé'], cam: ['En veille', 'Actives'],
-    heat: ['17°', '21°'], lock: ['Déverrouillée', 'Verrouillée'], shut: ['Ouverts', 'Fermés'],
-    vent: ['À l\'arrêt', 'En marche']
+    lights: ['Éteint', 'Allumé'], shut: ['Ouverts', 'Fermés'], garage: ['Fermé', 'Ouvert'],
+    lock: ['Déverrouillée', 'Verrouillée'], cam: ['En veille', 'Actives'],
+    heat: ['17°', '21°'], vent: ['À l\'arrêt', 'En marche']
   };
-  // Consommation : valeurs d'illustration, recalculées selon ce qui est allumé
-  function setConso() {
-    var target = 0.2;
-    switches.forEach(function (b) { if (b.getAttribute('aria-checked') === 'true') target += watts[b.dataset.k] || 0; });
-    var show = function (v) { conso.textContent = v.toFixed(1).replace('.', ','); };
+  function isOn(k) { return sw[k].getAttribute('aria-checked') === 'true'; }
+  // Fait glisser une valeur affichée vers sa cible
+  function setConso() { // valeurs d'illustration, recalculées selon ce qui est allumé
+    var target = 0.2, from = kw, t0 = performance.now();
+    Object.keys(watts).forEach(function (k) { if (isOn(k)) target += watts[k]; });
     cancelAnimationFrame(rafK);
-    if (calm) { kw = target; show(kw); return; }
-    var from = kw, t0 = performance.now();
     (function step(now) {
-      var k = Math.min(1, (now - t0) / 700);
+      var k = calm ? 1 : Math.max(0, Math.min(1, (now - t0) / 700));
       kw = from + (target - from) * k;
-      show(kw);
+      conso.textContent = kw.toFixed(1).replace('.', ',');
       if (k < 1) rafK = requestAnimationFrame(step);
     })(t0);
   }
   function setTemp(target) {
-    cancelAnimationFrame(raf);
-    if (calm) { shown = target; temp.textContent = target + '°'; return; }
     var from = shown, t0 = performance.now();
+    cancelAnimationFrame(raf);
     (function step(now) {
-      var k = Math.min(1, (now - t0) / 900);
+      var k = calm ? 1 : Math.max(0, Math.min(1, (now - t0) / 900));
       shown = from + (target - from) * k;
       temp.textContent = Math.round(shown) + '°';
       if (k < 1) raf = requestAnimationFrame(step);
     })(t0);
   }
-  function setSwitch(btn, on, announce) {
-    var key = btn.dataset.k;
-    btn.setAttribute('aria-checked', on ? 'true' : 'false');
-    btn.querySelector('small').textContent = words[key][on ? 1 : 0];
-    scene.classList.toggle('on-' + key, on);
-    if (key === 'heat') setTemp(on ? 21 : 17);
-    setConso();
-    if (announce) live.textContent = btn.querySelector('.sw-top span').textContent + ' : ' + words[key][on ? 1 : 0];
+
+  // Images : e = éclairage, v = volets, g = garage (0 fermé, 1 ouvert avec la voiture, 2 ouvert et vide)
+  var imgs = {}, cur = { l: 0, v: 1, g: 0, car: 0 }, goal = { l: 0, v: 1, g: 0, car: 0 }, moving = false, waiting = [];
+  function nameOf(s) { return 'e' + s.l + 'v' + s.v + 'g' + (s.g ? (s.car ? 1 : 2) : 0); }
+  function load(n) {
+    if (!imgs[n]) imgs[n] = new Promise(function (ok, ko) {
+      var tries = 0;
+      (function go() { // deux nouveaux essais si le réseau coupe
+        var im = new Image();
+        im.onload = function () { ok(im); };
+        im.onerror = function () { if (++tries < 3) setTimeout(go, 600 * tries); else { delete imgs[n]; ko(); } };
+        im.src = 'img/maison/' + n + '.webp';
+      })();
+    });
+    return imgs[n];
   }
-  switches.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      auto = false;
-      setSwitch(btn, btn.getAttribute('aria-checked') !== 'true', true);
-    });
-  });
-  // Scénarios : un appui règle tous les interrupteurs
-  var scenes = {
-    pars: { lights: 0, cam: 1, heat: 0, lock: 1, shut: 1, vent: 0 },
-    nuit: { lights: 0, cam: 1, heat: 1, lock: 1, shut: 1, vent: 1 }
+  // Zones animées, en pixels de l'image (1200 x 840) ; up = trajet de la porte ou des lames
+  var zones = {
+    v: [{ q: [456, 358, 512, 366, 513, 429, 457, 420], up: [-1, -62] }, { q: [617, 382, 677, 390, 676, 454, 617, 445], up: [0, -63] }],
+    g: [{ q: [733, 504, 735, 392, 905, 417, 900, 538], up: [4, -120] }]
   };
+  function ease(t) { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); }
+  function clip(q, dx, dy) {
+    ctx.beginPath();
+    for (var i = 0; i < q.length; i += 2) ctx.lineTo(q[i] + dx, q[i + 1] + dy);
+    ctx.closePath(); ctx.clip();
+  }
+  function paint(a, b, key, t, closing) {
+    ctx.globalAlpha = 1; ctx.drawImage(a, 0, 0);
+    if (!b) return;
+    if (key === 'l') { // les fenêtres changent l'une après l'autre, puis le jardin suit
+      ctx.globalAlpha = ease((t - .3) / .7); ctx.drawImage(b, 0, 0);
+      zones.v.concat({ rond: 1 }).forEach(function (z, i) {
+        ctx.save();
+        if (z.rond) { ctx.beginPath(); ctx.arc(567, 271, 31, 0, 7); ctx.clip(); } else clip(z.q, 0, 0);
+        ctx.globalAlpha = 1; ctx.drawImage(a, 0, 0);
+        ctx.globalAlpha = ease((t - i * .22) / .3); ctx.drawImage(b, 0, 0);
+        ctx.restore();
+      });
+      return;
+    }
+    ctx.globalAlpha = ease(t); ctx.drawImage(b, 0, 0); ctx.globalAlpha = 1;
+    var open = closing ? a : b, shut = closing ? b : a, p = closing ? 1 - ease(t) : ease(t);
+    (zones[key] || []).forEach(function (z) {
+      var dx = z.up[0] * p, dy = z.up[1] * p;
+      ctx.save(); clip(z.q, 0, 0); ctx.drawImage(open, 0, 0);
+      clip(z.q, dx, dy); ctx.drawImage(shut, dx, dy); ctx.restore();
+    });
+  }
+  var len = { g: 1100, v: 900, l: 800, car: 400 };
+  // Rejoint l'état voulu, un changement à la fois
+  function settle() {
+    if (moving) return;
+    if (!cur.g && !goal.g) cur.car = goal.car;
+    var key = ['g', 'v', 'l', 'car'].filter(function (k) { return cur[k] !== goal[k] && !(k === 'car' && !cur.g); })[0];
+    if (!key) { waiting.splice(0).forEach(function (f) { f(); }); return; }
+    var next = { l: cur.l, v: cur.v, g: cur.g, car: cur.g ? cur.car : goal.car };
+    next[key] = goal[key]; moving = true;
+    Promise.all([load(nameOf(cur)), load(nameOf(next))]).then(function (p) {
+      var t0 = performance.now(), closing = key === 'v' ? next.v === 1 : next.g === 0;
+      (function step(now) {
+        var t = calm ? 1 : Math.max(0, (now - t0) / len[key]);
+        if (t < 1) { paint(p[0], p[1], key, t, closing); requestAnimationFrame(step); return; }
+        paint(p[1]); cur = next; moving = false; settle();
+      })(t0);
+    }, function () { cur = next; moving = false; waiting.splice(0).forEach(function (f) { f(); }); });
+  }
+  function reached(fn) { waiting.push(fn); settle(); }
+
+  function setSwitch(k, on, announce, silent) {
+    sw[k].setAttribute('aria-checked', on ? 'true' : 'false');
+    sw[k].querySelector('small').textContent = words[k][on ? 1 : 0];
+    stage.classList.toggle('on-' + k, on);
+    if (k === 'lights') goal.l = on ? 1 : 0;
+    if (k === 'shut') goal.v = on ? 1 : 0;
+    if (k === 'garage') goal.g = on ? 1 : 0;
+    if (k === 'heat') setTemp(on ? 21 : 17);
+    setConso();
+    if (!silent) settle();
+    if (announce) live.textContent = sw[k].querySelector('span').firstChild.textContent + ' : ' + words[k][on ? 1 : 0];
+  }
+  function apply(set, silent) { Object.keys(set).forEach(function (k) { setSwitch(k, !!set[k], false, silent); }); }
+
+  // Films : [image du film, interrupteur, état]
+  var films = {
+    arrive: { from: { lights: 0, shut: 1, garage: 0, lock: 1, cam: 1, heat: 0, vent: 0 }, car: [70, 1],
+      steps: [[34, 'garage', 1], [98, 'lock', 0], [100, 'shut', 0], [104, 'garage', 0], [108, 'heat', 1], [110, 'lights', 1], [128, 'vent', 1]] },
+    pars: { from: { lights: 1, shut: 0, garage: 0, lock: 0, cam: 1 }, car: [30, 0],
+      steps: [[2, 'garage', 1], [64, 'garage', 0], [84, 'lights', 0], [86, 'lock', 1], [94, 'shut', 1], [112, 'heat', 0], [118, 'vent', 0]] }
+  };
+  var night = { lights: 0, shut: 1, garage: 0, lock: 1, cam: 1, heat: 1, vent: 1 };
+  var playing = null, run = 0;
+  function video(n) { return stage.querySelector('[data-film=' + n + ']'); }
+  function fetchFilm(n) { var v = video(n); if (!v.src) { v.preload = 'auto'; v.src = v.dataset.src; } return v; }
+  function mark(n) {
+    d.querySelectorAll('.scn button').forEach(function (b) { b.classList.toggle('now', b.dataset.scn === n); });
+    stage.classList.toggle('on-zzz', n === 'nuit');
+  }
+  // Fige la maison sur l'état affiché par les interrupteurs, puis efface le film
+  function stopFilm() {
+    run++;
+    if (!playing) return;
+    var v = playing; playing = null;
+    v.pause(); cur = { l: goal.l, v: goal.v, g: goal.g, car: goal.car };
+    load(nameOf(cur)).then(function (im) { if (!moving && !playing) paint(im); }).catch(function () {}).then(function () {
+      v.style.opacity = ''; if (!playing) stage.classList.remove('film');
+    });
+  }
+  function finish(n) { // sans film : on passe directement au résultat
+    var end = {}; films[n].steps.forEach(function (s) { end[s[1]] = s[2]; });
+    goal.car = films[n].car[1]; apply(films[n].from, true); apply(end);
+  }
+  function playFilm(n) {
+    if (calm) { finish(n); return; }
+    var f = films[n], v = fetchFilm(n), me = ++run, i = 0;
+    apply(f.from);
+    var ready = new Promise(function (ok, ko) {
+      if (v.readyState > 2) ok();
+      v.addEventListener('canplay', ok, { once: true }); v.addEventListener('error', ko, { once: true });
+      setTimeout(ko, 6000); // réseau trop lent : la maison répond quand même
+    });
+    Promise.all([ready, new Promise(reached)]).then(function () {
+      if (me !== run) return;
+      v.currentTime = 0;
+      return v.play().then(function () {
+        if (me !== run) { v.pause(); return; }
+        stage.querySelectorAll('video').forEach(function (o) { o.style.opacity = o === v ? '' : 0; });
+        playing = v; stage.classList.add('film');
+        (function tick() {
+          if (me !== run) return;
+          var im = v.ended ? 999 : v.currentTime * 24;
+          if (im >= f.car[0]) goal.car = f.car[1];
+          while (i < f.steps.length && f.steps[i][0] <= im) { setSwitch(f.steps[i][1], !!f.steps[i][2], false, true); i++; }
+          if (v.ended) stopFilm(); else requestAnimationFrame(tick);
+        })();
+      });
+    }).catch(function () { if (me === run) finish(n); });
+  }
+  function scenario(n, name) {
+    stopFilm(); mark(n);
+    if (n === 'nuit') apply(night); else playFilm(n);
+    if (name) live.textContent = 'Scénario « ' + name + ' » lancé';
+  }
   d.querySelectorAll('.scn button').forEach(function (b) {
-    b.addEventListener('click', function () {
-      auto = false;
-      var set = scenes[b.dataset.scn];
-      switches.forEach(function (btn) { setSwitch(btn, !!set[btn.dataset.k], false); });
-      live.textContent = 'Scénario « ' + b.textContent + ' » appliqué';
-    });
+    b.addEventListener('click', function () { touched = true; scenario(b.dataset.scn, b.textContent.trim()); });
   });
-  new IntersectionObserver(function (entries, obs) {
-    if (!entries[0].isIntersecting) return;
+  function toggle(k) {
+    touched = true; stopFilm(); mark('');
+    setSwitch(k, !isOn(k), true);
+  }
+  switches.forEach(function (b) { b.addEventListener('click', function () { toggle(b.dataset.k); }); });
+  stage.addEventListener('click', function (e) { var h = e.target.closest('.hot'); if (h) toggle(h.dataset.pour); });
+
+  // Chargement à l'approche de la section, puis arrivée jouée une fois quand la maison est visible
+  var light = navigator.connection && navigator.connection.saveData;
+  new IntersectionObserver(function (es, obs) {
+    if (!es[0].isIntersecting) return;
     obs.disconnect();
-    switches.forEach(function (btn, i) {
-      if (btn.dataset.k === 'shut') return; // les volets restent ouverts pour laisser voir les lumières
-      setTimeout(function () { if (auto) setSwitch(btn, true, false); }, 500 + i * 650);
-    });
-  }, { threshold: 0.45 }).observe(scene);
+    load(nameOf(cur)).then(function (im) { if (!moving) paint(im); }).catch(function () {});
+    if (!calm && !light) fetchFilm('arrive');
+    ['e1v0g0', 'e0v0g0', 'e1v1g0', 'e0v1g1', 'e0v1g2', 'e1v0g1', 'e1v0g2', 'e0v0g1', 'e0v0g2', 'e1v1g1', 'e1v1g2'].forEach(function (n) { load(n).catch(function () {}); });
+  }, { rootMargin: '600px 0px' }).observe(stage);
+  new IntersectionObserver(function (es, obs) {
+    if (!es[0].isIntersecting) return;
+    obs.disconnect();
+    if (!calm && !light) fetchFilm('pars');
+    setTimeout(function () { if (!touched) { mark('arrive'); if (light) finish('arrive'); else playFilm('arrive'); } }, 500);
+  }, { threshold: 0.45 }).observe(stage);
 
   // Galerie : boutons et flèches du clavier
   var scroller = d.querySelector('.scroller');

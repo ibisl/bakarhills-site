@@ -20,7 +20,10 @@ maison connectée. »
 
 ## Structure du dépôt
 
-- `index.html` : tout le site (HTML + CSS + JS inline). C'est le seul fichier servi.
+- `index.html` : tout le site (HTML + CSS + JS inline).
+- `img/maison/` : images et films de la maison connectée (environ 2,3 Mo en tout, à garder sous 3 Mo).
+- `blender/` : `maison.py` (construit la scène 3D et calcule les images) et `exporter.py` (prépare
+  `img/maison/`). Dossier bloqué par `.htaccess`, jamais servi.
 - `.htaccess` : empêche le serveur de servir les fichiers internes (ce fichier, `.git`…).
 - `CLAUDE.md` : ce document.
 
@@ -46,14 +49,22 @@ Sections, dans l'ordre :
 4. **Services** (`#services`) : deux familles de 4 lignes (`.row`). Chaque ligne a une icône
    SVG animée au survol et `data-service` : un clic coche le service correspondant dans le
    formulaire de devis.
-5. **Démo maison connectée** (`#connectee`, fond sombre) : 6 interrupteurs (`.sw`,
-   `role="switch"`) qui pilotent la maison SVG (`.scene`) : fenêtres, caméra, chauffage
-   (17° → 21° animé), verrou, volets roulants, ventilation. Ils s'allument tout seuls à la première
-   apparition, sauf les volets (ils cacheraient les lumières). Une tuile « Consommation »
-   (`.meter`) affiche des kW d'illustration recalculés selon ce qui est allumé. Deux boutons de scénario (`.scn` : « Je pars »,
-   « Bonne nuit ») règlent tous les interrupteurs d'un coup.
-   Sur mobile, la maison est collante au-dessus des interrupteurs (`position: sticky` ;
-   le parent utilise `overflow: clip`, pas `hidden`, sinon le sticky casse).
+5. **Démo maison connectée** (`#connectee`, fond sombre) : maison 3D (`.stage`) pilotée par trois
+   scénarios (`.scn` : « J'arrive », « Je pars », « Bonne nuit ») et 7 interrupteurs (`.sw`,
+   `role="switch"`) : éclairage, volets, garage, porte, caméras, chauffage, ventilation. On peut aussi
+   toucher la maison (`.hot`, raccourcis à la souris ou au doigt ; les interrupteurs restent l'accès
+   clavier). Température et consommation (kW d'illustration) en texte sous l'image. Pas d'alarme.
+   - **Images fixes** `e?v?g?.webp` (éclairage, volets, garage : 0 fermé, 1 ouvert avec la voiture,
+     2 ouvert et vide), dessinées dans un `<canvas>`. Le script anime lui-même volets, porte de garage
+     et fenêtres entre deux images (`zones`, en pixels de l'image 1200 x 840).
+   - **Calques** animés en CSS : caméra et faisceau, serrure, fumée, air, « z z z ».
+   - **Films** `arrive.mp4` et `pars.mp4` (muets, 6,25 s, 24 i/s), chargés à l'approche de la section.
+     `films[…].steps` donne l'image du film où chaque interrupteur bascule : à revoir si le film
+     change. Toucher un interrupteur arrête le film et la maison reprend l'état affiché.
+   - « J'arrive » se joue une fois à la première apparition. Avec `prefers-reduced-motion` : ni film ni
+     mouvement, seulement les images fixes. Avec l'économie de données : pas de film automatique.
+   - Sur mobile, la maison est collante au-dessus des interrupteurs (`position: sticky` ; le parent
+     utilise `overflow: clip`, pas `hidden`, sinon le sticky casse).
 6. **Réalisations** (`#realisations`) : galerie horizontale à scroll-snap, boutons
    précédent/suivant et flèches clavier (boutons masqués sur mobile). Les cartes sont des
    **emplacements vides** en attendant les vraies photos.
@@ -80,6 +91,22 @@ Sections, dans l'ordre :
   globale dans le `<head>`).
 - Responsive testé à 390 px (iPhone) et 1440 px. Aucun débordement horizontal.
 - Garder le site léger : pas de framework, pas de bibliothèque d'animation, pas de build.
+
+## Refaire la maison 3D
+
+1. Calculer (Blender 5.2 ou plus ; carte graphique utilisée si elle existe) avec
+   `blender --background --python blender/maison.py -- CLIP 1200 ECHANTILLONS DOSSIER IMAGES`,
+   chaque clip dans son sous-dossier :
+   - `etats/` : clip `etat`, images `512,513,514,515,516,517,518,519,772,773,774,775` ;
+   - `calques/` : clip `calque`, images `0:9:1` ;
+   - `films/` : clips `in` et `out`, images `0:150:1`.
+2. Préparer `img/maison/` avec `blender/exporter.py` (commandes en haut du fichier ; films à
+   1500 kbit/s, clip `in` vers `arrive.mp4`, `out` vers `pars.mp4`).
+3. Si le cadrage change, reprendre les positions CSS des calques (affichées par `exporter.py images`),
+   les `.hot` et les `zones` du script.
+
+La fin d'un film doit rester identique au début de l'autre et aux images fixes, sinon le raccord saute.
+Dans un Blender ouvert (add-on MCP), `maison.py` crée une scène « Maison » sans rien supprimer.
 
 ## Reste à faire
 
