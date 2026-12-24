@@ -54,7 +54,7 @@ Sections, dans l'ordre :
 4. **Services** (`#services`) : deux familles de 4 lignes (`.row`). Chaque ligne a une icône
    SVG animée au survol et `data-service` : un clic coche le service correspondant dans le
    formulaire de devis.
-5. **Dépannage** (`#depannage`) : 6 pannes (`.dep-c`) avec le geste à faire en attendant. `data-urgent`
+5. **Dépannage** (`#depannage`) : 8 pannes (`.dep-c`), icône et titre seulement (pas d'explications). `data-urgent`
    choisit « Un dépannage urgent » dans le formulaire, `data-service` coche le métier.
 6. **Démo maison connectée** (`#connectee`, fond sombre) : maison 3D (`.stage`) pilotée par trois
    scénarios (`.scn` : « J'arrive », « Je pars », « Bonne nuit ») et 7 interrupteurs (`.sw`,
