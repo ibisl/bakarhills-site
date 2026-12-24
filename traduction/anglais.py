@@ -66,7 +66,7 @@ TEXTES = {
     "17°": "17°", "À l'arrêt": "Off",
     "Maison de nuit en 3D qui réagit aux boutons : éclairage, volets, garage, porte, caméras, chauffage et ventilation":
         "3D house at night that responds to the buttons: lighting, shutters, garage, door, cameras, heating and ventilation",
-    "Intérieur": "Indoors", "Consommation": "Power use", "0,3": "0.3", "kW": "kW",
+    "Intérieur": "Indoors", "Humidité": "Humidity", "65": "65", "%": "%", "Consommation": "Power use", "0,3": "0.3", "kW": "kW",
     # Réalisations
     "Réalisations récentes": "Recent work",
     "Emplacements d'exemple : vos photos de chantier viendront ici.": "Sample slots: your project photos will go here.",

@@ -69,7 +69,8 @@ Sections, dans l'ordre :
    scénarios (`.scn` : « J'arrive », « Je pars », « Bonne nuit ») et 7 interrupteurs (`.sw`,
    `role="switch"`) : éclairage, volets, garage, porte, caméras, chauffage, ventilation. On peut aussi
    toucher la maison (`.hot`, raccourcis à la souris ou au doigt ; les interrupteurs restent l'accès
-   clavier). Température et consommation (kW d'illustration) en texte sous l'image. Pas d'alarme.
+   clavier). Température, humidité (65 % → 45 % quand la
+   ventilation tourne) et consommation, valeurs d'illustration, en texte sous l'image. Pas d'alarme.
    - **Images fixes** `e?v?g?.webp` (éclairage, volets, garage : 0 fermé, 1 ouvert avec la voiture,
      2 ouvert et vide), dessinées dans un `<canvas>`. Le script anime lui-même volets, porte de garage
      et fenêtres entre deux images (`zones`, en pixels de l'image 1200 x 840).
