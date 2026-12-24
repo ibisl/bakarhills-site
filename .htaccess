@@ -4,6 +4,7 @@
 </FilesMatch>
 RedirectMatch 404 /\.git
 RedirectMatch 404 ^/blender(/|$)
+RedirectMatch 404 ^/traduction(/|$)
 
 # Forcer HTTPS : toute visite en http:// est renvoyée vers https://
 RewriteEngine On

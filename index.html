@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bakar Hills · Rénovation, sécurité et maison connectée</title>
 <meta name="claude:search" content="Site vitrine d'une page pour Bakar Hills, entreprise de rénovation : peinture, toiture, châssis et portes, plomberie, électricité, ventilation, caméras et maison connectée. Le visiteur regarde une maison se dessiner et se rénover en animation, essaie des interrupteurs de maison connectée, parcourt les services et prépare une demande de devis. Style éditorial clair, titres en serif, accent vert sapin.">
-<meta name="description" content="Bakar Hills rénove votre maison : peinture, toiture, châssis et portes de garage, plomberie, électricité, ventilation et VMC. Installation de caméras et de maison connectée. Dépannage urgent pour locataires et propriétaires.">
+<meta name="description" content="Bakar Hills rénove votre logement : peinture, toiture, châssis et portes de garage, plomberie, électricité, ventilation et VMC. Installation de caméras et de maison connectée. Dépannage urgent pour locataires et propriétaires.">
+<link rel="alternate" hreflang="fr" href="https://bakarhills.be/">
+<link rel="alternate" hreflang="en" href="https://bakarhills.be/en/">
 <meta name="theme-color" content="#F6F7F6">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,18 +40,22 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:-.02em
 <body>
 
 <style>
-.progress{position:fixed;inset:0 0 auto 0;height:3px;background:var(--accent);transform:scale(0);transform-origin:left;z-index:60}
+.progress{position:fixed;inset:0 0 auto 0;height:3px;background:var(--accent);transform:scaleX(0);transform-origin:left;z-index:60}
 .top{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(246,247,246,.84);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:transform .45s var(--ease),border-color .3s}
 .top.scrolled{border-color:var(--line)}.top.hide{transform:translateY(-101%)}
 .menu-open .top{transform:none;background:var(--bg)}
 .top-in{display:flex;align-items:center;justify-content:space-between;gap:24px;height:76px}
 .brand{white-space:nowrap;font:500 27px/1 var(--serif);letter-spacing:-.01em}
-.top nav{display:flex;gap:clamp(16px,2.3vw,32px);font-size:15px;white-space:nowrap}
+.top nav{display:flex;margin-left:auto;gap:clamp(16px,2.3vw,32px);font-size:15px;white-space:nowrap}
 .top nav a{position:relative;padding:12px 0}
-.top nav a::after{content:"";position:absolute;left:0;right:0;bottom:7px;height:1px;background:currentColor;transform:scale(0);transform-origin:right;transition:transform .45s var(--ease)}
+.top nav a::after{content:"";position:absolute;left:0;right:0;bottom:7px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
 .top nav a:hover::after{transform:scaleX(1);transform-origin:left}
 .btn-s{white-space:nowrap;min-height:44px;padding:0 20px;font-size:15px}
-.burger{display:none;width:44px;height:44px;place-items:center;border:1px solid var(--ink);border-radius:4px;background:none;color:var(--ink);cursor:pointer}
+.lang{display:flex;align-items:center;margin-left:auto;font:500 14px/1 var(--sans)}
+.lang>*{display:grid;place-items:center;min-width:44px;height:44px}
+.lang span{color:var(--accent);font-weight:600}.lang a{color:var(--muted)}.lang a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.lang>*+*{position:relative}.lang>*+*::before{content:"";position:absolute;left:0;top:15px;height:14px;width:1px;background:var(--line)}
+.burger{display:none;flex:none;width:44px;height:44px;place-items:center;border:1px solid var(--ink);border-radius:4px;background:none;color:var(--ink);cursor:pointer}
 .burger span,.burger span::before,.burger span::after{display:block;width:18px;height:1.6px;background:currentColor;position:relative;transition:transform .35s var(--ease),opacity .2s}
 .burger span::before,.burger span::after{content:"";position:absolute;left:0}
 .burger span::before{top:-6px}.burger span::after{top:6px}
@@ -62,10 +68,10 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:-.02em
 .menu-open .mnav a{transform:none;opacity:1}
 .mnav .btn{margin-top:24px;justify-content:center;font:500 17px/1 var(--sans);padding:0 22px;border-bottom:0}
 .dock{display:none}
-@media (max-width:1020px){
+@media (max-width:1120px){
 .top nav,.top-cta{display:none}
 .burger{display:grid}
-.top-in{height:64px}
+.top-in{height:64px;gap:12px}
 .brand{font-size:24px}
 .dock{display:flex;gap:10px;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;padding:8px;border-radius:12px;background:rgba(21,24,27,.92);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 14px 34px -14px rgba(0,0,0,.5);transform:translateY(140%);transition:transform .45s var(--ease)}
 .dock.show{transform:none}
@@ -86,6 +92,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:-.02em
 <a href="#realisations">Réalisations</a>
 <a href="#contact">Contact</a>
 </nav>
+<div class="lang" role="group" aria-label="Langue"><span aria-current="true">FR</span><a href="en/" hreflang="en" lang="en" aria-label="English">EN</a></div>
 <a class="btn btn-o btn-s top-cta" href="#contact">Demander un devis</a>
 <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mnav"><span></span></button>
 </div>
@@ -213,12 +220,12 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:-.02em
 <div class="wrap hero-in">
 <div class="hero-txt">
 <p class="eyebrow fu" style="--t:.05s">Rénovation · Sécurité · Maison connectée</p>
-<h1><span class="vh">Votre maison rénovée, sécurisée, connectée.</span>
-<span aria-hidden="true"><span class="w"><span style="--i:0">Votre</span></span> <span class="w"><span style="--i:1">maison</span></span>
-<span class="k" style="--i:2"><span class="mat brq" data-t="rénovée">rénovée<span class="rouleau"><svg viewBox="0 0 62 124"><path d="M13 5V1h30v62" fill="none" stroke="#555B60" stroke-width="4" stroke-linejoin="round"/><rect x="38" y="60" width="10" height="42" rx="4" fill="#15181B"/><rect x="2" y="6" width="22" height="104" rx="5" fill="#1E5B4A"/><path d="M8 12v92" stroke="#3F8570" stroke-width="4" stroke-linecap="round"/></svg></span></span>,<span class="brk" style="--b:0;left:14%;top:.42em"></span><span class="brk" style="--b:1;left:44%;top:.6em"></span><span class="brk" style="--b:2;left:74%;top:.48em"></span></span>
-<span class="k" style="--i:3"><span class="pol">sécurisée</span>,</span>
-<span class="k net" style="--i:4"><i class="n1">co<svg class="fil f1" viewBox="0 0 50 34" preserveAspectRatio="none"><path d="M0 0C12 30 38 30 50 0"/><path class="sig" d="M0 0C12 30 38 30 50 0"/></svg></i><i class="n2">nne<svg class="fil f2" viewBox="0 0 50 34" preserveAspectRatio="none"><path d="M0 0C12 30 38 30 50 0"/><path class="sig" d="M0 0C12 30 38 30 50 0"/></svg></i><i class="n3">ctée.</i></span></span></h1>
-<p class="lead fu" style="--t:.6s">Toiture, peinture, châssis, plomberie, électricité, ventilation : Bakar Hills rénove votre maison de A à Z. Et pour votre sécurité comme pour votre confort, nous posons caméras et maison connectée.</p>
+<h1><span class="vh">Votre logement rénové, sécurisé, connecté.</span>
+<span aria-hidden="true"><span class="w"><span style="--i:0">Votre</span></span> <span class="w"><span style="--i:1">logement</span></span>
+<span class="k" style="--i:2"><span class="mat brq" data-t="rénové">rénové<span class="rouleau"><svg viewBox="0 0 62 124"><path d="M13 5V1h30v62" fill="none" stroke="#555B60" stroke-width="4" stroke-linejoin="round"/><rect x="38" y="60" width="10" height="42" rx="4" fill="#15181B"/><rect x="2" y="6" width="22" height="104" rx="5" fill="#1E5B4A"/><path d="M8 12v92" stroke="#3F8570" stroke-width="4" stroke-linecap="round"/></svg></span></span>,<span class="brk" style="--b:0;left:14%;top:.42em"></span><span class="brk" style="--b:1;left:44%;top:.6em"></span><span class="brk" style="--b:2;left:74%;top:.48em"></span></span>
+<span class="k" style="--i:3"><span class="pol">sécurisé</span>,</span>
+<span class="k net" style="--i:4"><i class="n1">co<svg class="fil f1" viewBox="0 0 50 34" preserveAspectRatio="none"><path d="M0 0C12 30 38 30 50 0"/><path class="sig" d="M0 0C12 30 38 30 50 0"/></svg></i><i class="n2">nne<svg class="fil f2" viewBox="0 0 50 34" preserveAspectRatio="none"><path d="M0 0C12 30 38 30 50 0"/><path class="sig" d="M0 0C12 30 38 30 50 0"/></svg></i><i class="n3">cté.</i></span></span></h1>
+<p class="lead fu" style="--t:.6s">Toiture, peinture, châssis, plomberie, électricité, ventilation : Bakar Hills rénove votre logement de A à Z. Et pour votre sécurité comme pour votre confort, nous posons caméras et maison connectée.</p>
 <div class="cta fu" style="--t:.75s">
 <a class="btn btn-p" href="#contact">Demander un devis <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h12M10 4l5 5-5 5"/></svg></a>
 <a class="lnk" href="#services">Voir les services</a>
@@ -241,9 +248,9 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:-.02em
 </div>
 </div>
 <ol class="stages" aria-hidden="true">
-<li style="--t:1.9s">Rénovée</li>
-<li style="--t:3.3s">Sécurisée</li>
-<li style="--t:4.5s">Connectée</li>
+<li style="--t:1.9s">Rénové</li>
+<li style="--t:3.3s">Sécurisé</li>
+<li style="--t:4.5s">Connecté</li>
 </ol>
 </div>
 </div>
@@ -271,11 +278,11 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:-.02em
 .fam{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:48px 64px}
 .fam .eyebrow{margin-bottom:16px}
 .row{position:relative;isolation:isolate;display:grid;grid-template-columns:40px minmax(0,1fr) minmax(0,1.5fr) 22px;gap:6px 20px;align-items:center;padding:22px 12px 22px 10px}
-.row::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--soft);transform:scale(0);transform-origin:left;transition:transform .55s var(--ease)}
+.row::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--soft);transform:scaleX(0);transform-origin:left;transition:transform .55s var(--ease)}
 .row:hover::before,.row:focus-visible::before{transform:scaleX(1)}
 .row::after{content:"";position:absolute;inset:0 0 auto 0;height:1px;background:var(--line);transform-origin:left}
 .row:first-of-type::after{background:var(--ink)}
-.js .row[data-reveal]::after{transform:scale(0);transition:transform 1.1s var(--ease);transition-delay:var(--d,0s)}
+.js .row[data-reveal]::after{transform:scaleX(0);transition:transform 1.1s var(--ease);transition-delay:var(--d,0s)}
 .js .row[data-reveal].in::after{transform:scaleX(1)}
 .row h3{font-size:clamp(24px,2.2vw,30px);line-height:1.15}
 .row p{margin:0;color:var(--muted);font-size:16px;text-wrap:pretty}

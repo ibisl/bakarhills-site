@@ -1,6 +1,6 @@
 # Bakar Hills — site vitrine (bakarhills.be)
 
-Site vitrine d'une entreprise belge de **rénovation**. Une seule page, en français,
+Site vitrine d'une entreprise belge de **rénovation**. Une seule page, en français et en anglais (`/en/`),
 en HTML/CSS/JS pur, sans framework ni étape de build.
 
 ## Ce que fait l'entreprise (à respecter dans tous les textes)
@@ -15,14 +15,17 @@ en HTML/CSS/JS pur, sans framework ni étape de build.
 - **Pas de showroom**, **pas de construction neuve**, **pas de charpente** : ne pas les
   réintroduire.
 
-Phrase d'accroche actuelle (validée) :
+Phrase d'accroche actuelle (validée ; dire « logement », pas « maison » : on ne rénove pas que des maisons) :
 « Toiture, peinture, châssis, plomberie, électricité, ventilation : Bakar Hills rénove votre
-maison de A à Z. Et pour votre sécurité comme pour votre confort, nous posons caméras et
+logement de A à Z. Et pour votre sécurité comme pour votre confort, nous posons caméras et
 maison connectée. »
 
 ## Structure du dépôt
 
 - `index.html` : tout le site (HTML + CSS + JS inline).
+- `en/index.html` : version anglaise, **fabriquée** par `traduction/anglais.py` à partir de `index.html`.
+  Ne jamais la modifier à la main.
+- `traduction/` : le script et les traductions. Dossier bloqué par `.htaccess`, jamais servi.
 - `img/maison/` : images et films de la maison connectée (environ 2,3 Mo en tout, à garder sous 3 Mo).
 - `img/accueil/` : maison de jour de l'accueil (environ 140 Ko, à garder léger : chargée en premier).
 - `blender/` : `maison.py` (construit la scène 3D et calcule les images) et `exporter.py` (prépare
@@ -42,17 +45,17 @@ section a son propre petit `<style>` juste avant son HTML. Le script est en bas 
 Sections, dans l'ordre :
 
 1. **En-tête fixe** (`.top`) : se cache au défilement vers le bas, barre de progression en haut.
-   Jusqu'à 1020 px : bouton burger (`.burger`) qui ouvre le menu plein écran (`.mnav`).
+   Jusqu'à 1120 px : bouton burger (`.burger`) qui ouvre le menu plein écran (`.mnav`).
 2. **Héros** (`.hero`) : titre animé et la maison 3D de la démo, en plein jour (`.art`).
-   Dans le titre, chaque mot montre ce qu'il dit : « rénovée » en brique, réparée puis peinte au rouleau
-   (`.brq`) ; « sécurisée » en blanc sur plaque bleue bordée du damier bleu et jaune de la police belge
-   (`.pol`, pas de motif dans les lettres : illisible) ; « connectée » en trois morceaux reliés par un
+   Dans le titre, chaque mot montre ce qu'il dit : « rénové » en brique, réparée puis peinte au rouleau
+   (`.brq`) ; « sécurisé » en blanc sur plaque bleue bordée du damier bleu et jaune de la police belge
+   (`.pol`, pas de motif dans les lettres : illisible) ; « connecté » en trois morceaux reliés par un
    fil (`.net`). Le vrai texte du titre est dans `.vh` : modifier les deux ensemble. Animations en pause
    hors écran (classe `loin`).
    La maison :
    elle est d'abord abîmée (`.avant`), un balayage la rénove (`.renovee`), puis viennent la caméra,
-   le wifi, les lumières et le téléphone, en rythme avec les pastilles « Rénovée / Sécurisée /
-   Connectée ». Images de `img/accueil/` superposées et animées en CSS ; l'animation attend les
+   le wifi, les lumières et le téléphone, en rythme avec les pastilles « Rénové / Sécurisé /
+   Connecté ». Images de `img/accueil/` superposées et animées en CSS ; l'animation attend les
    images (classe `wait`, 3 s au plus). Effet de profondeur à la souris (pointeur fin uniquement).
    Avec `prefers-reduced-motion` : maison finie, sans mouvement.
 3. **Bandeau défilant** (`.ticker`) : liste des métiers en boucle (police Inter, un mot sur
@@ -96,7 +99,10 @@ Sections, dans l'ordre :
 
 ## Règles à garder
 
-- Tout en **français**, ton direct et concret, pas de jargon marketing.
+- **Français** d'abord, puis anglais. Après toute modification de `index.html`, lancer
+  `python traduction/anglais.py` : il refuse d'écrire tant qu'un texte n'est pas traduit. Le formulaire
+  anglais prépare un message en français pour l'entreprise, avec « Langue du client : anglais ».
+- Ton direct et concret, pas de jargon marketing.
 - Ne pas inventer de chiffres, d'avis clients ou de réalisations : les manques restent des
   `[PLACEHOLDERS]` visibles.
 - Accessibilité : vrais `<button>`/`<a>`/`<label>`, `aria-label` sur les boutons-icônes,
@@ -134,7 +140,7 @@ Dans un Blender ouvert (add-on MCP), `maison.py` crée une scène « Maison » s
 - [ ] Ajouter les vraies photos de chantier (galerie Réalisations + mosaïque du héros si
       besoin). Les compresser en WebP (~200–300 Ko, 1600–2000 px de large) dans un dossier
       `img/`.
-- [ ] Éventuellement : versions néerlandaise et anglaise.
+- [ ] Éventuellement : version néerlandaise.
 
 ## Hébergement et mise en ligne
 
@@ -162,7 +168,7 @@ Dans un Blender ouvert (add-on MCP), `maison.py` crée une scène « Maison » s
 
 ### Workflow conseillé
 
-1. Modifier `index.html`.
+1. Modifier `index.html`, puis lancer `python traduction/anglais.py`.
 2. Vérifier en local (ouvrir le fichier dans un navigateur, tester 390 px et 1440 px).
 3. Commit sur `main`, push : le site se met à jour en ligne en environ une minute.
 4. Contrôler sur https://bakarhills.be (en navigation privée, ou en 4G/5G si un cache DNS
