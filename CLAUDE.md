@@ -43,8 +43,14 @@ Sections, dans l'ordre :
 
 1. **En-tête fixe** (`.top`) : se cache au défilement vers le bas, barre de progression en haut.
    Jusqu'à 1020 px : bouton burger (`.burger`) qui ouvre le menu plein écran (`.mnav`).
-2. **Héros** (`.hero`) : titre animé mot par mot et la maison 3D de la démo, en plein jour (`.art`).
-   Elle est d'abord abîmée (`.avant`), un balayage la rénove (`.renovee`), puis viennent la caméra,
+2. **Héros** (`.hero`) : titre animé et la maison 3D de la démo, en plein jour (`.art`).
+   Dans le titre, chaque mot montre ce qu'il dit : « rénovée » en brique, réparée puis peinte au rouleau
+   (`.brq`) ; « sécurisée » en blanc sur plaque bleue bordée du damier bleu et jaune de la police belge
+   (`.pol`, pas de motif dans les lettres : illisible) ; « connectée » en trois morceaux reliés par un
+   fil (`.net`). Le vrai texte du titre est dans `.vh` : modifier les deux ensemble. Animations en pause
+   hors écran (classe `loin`).
+   La maison :
+   elle est d'abord abîmée (`.avant`), un balayage la rénove (`.renovee`), puis viennent la caméra,
    le wifi, les lumières et le téléphone, en rythme avec les pastilles « Rénovée / Sécurisée /
    Connectée ». Images de `img/accueil/` superposées et animées en CSS ; l'animation attend les
    images (classe `wait`, 3 s au plus). Effet de profondeur à la souris (pointeur fin uniquement).
